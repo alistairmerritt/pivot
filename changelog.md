@@ -8,17 +8,30 @@ permalink: /changelog/
 
 | Firmware | Integration | ESPHome Device Builder | Home Assistant |
 | --- | --- | --- | --- |
-| v0.0.34 | v0.0.98 | 2026.10.0+ | 2025.8.0+* |
+| v0.0.35 | v0.0.99 | 2026.10.0+ | 2026.12.0+* |
 
 **Always run the latest firmware and integration together.** If you update the integration, check the firmware changelog for any matching firmware release.
 
-> ***Home Assistant 2025.8.0 or later is required.** This is a hard requirement. The integration's options flow uses `OptionsFlowWithReload`, which does not exist before 2025.8.0, so on older releases Pivot fails while loading or configuring. The bundled blueprints additionally need the `action:` key and `trigger:` shorthand introduced in 2024.4.0.
+> ***Home Assistant 2026.12.0 or later is required.** The timer runs on the Voice PE's own Home Assistant timers, which arrived in 2026.12.
 
 ---
 
 ## Integration
 
 > **Re-import a blueprint when a release says so.** The timer blueprint links on the [Timer page](/timer) follow the latest integration release, so after you update, **Re-import blueprint** in Home Assistant picks up any blueprint fixes listed below. The [Custom Automations page](/automations) blueprints are examples and can be re-imported at any time.
+
+<details markdown="1">
+<summary>v0.0.99</summary>
+
+- **Change:** **The timer is now the Voice PE's own Home Assistant timer.** Turn the dial on the timer bank to set the time and press to start, as before, but the timer it starts is the same one voice, dashboards and automations use. Start one by voice and pause it with the button, add time from Home Assistant's timer list card, run more than one at once. Voice timer commands work on every voice assistant again. See [Timer](/pivot/timer/).
+- **Change:** **No timer blueprints or automations.** Pivot does what Pivot - Timer Control and Pivot - Timer - Voice did: the dial, the spoken feedback, the 15-minute limit on a paused timer, and the 3-second pause after an alarm. A Repairs notice lists any automations still made from those blueprints, and Pivot leaves the timer to them until they're removed.
+- **Change:** The timer state, end and duration entities are on by default, and Pivot keeps them up to date for the dashboard cards and your own automations. The two timer "restore" entities are gone, and so is the `pivot_timer_due` event.
+- **Change:** The ring counts down every second, on any bank, and the alarm goes off the moment time is up.
+- **Change:** No finish message before the alarm: the alarm is the signal.
+- **New:** **Switch to the timer bank when a timer starts**, in **Configure**.
+- **Change:** Needs Home Assistant 2026.12 or later.
+
+</details>
 
 <details markdown="1">
 <summary>v0.0.98</summary>
@@ -884,6 +897,14 @@ permalink: /changelog/
 ---
 
 ## Firmware
+
+<details markdown="1">
+<summary>v0.0.35</summary>
+
+- **Change:** For the Pivot timer on Home Assistant's own timers (integration v0.0.99). The firmware no longer watches `select.{device_suffix}_timer_state`, and stopping an alarm no longer writes to Home Assistant.
+- **Fix:** The timer countdown on the ring starts from the same LED as the gauge, however the dial is mounted (`led_offset`).
+
+</details>
 
 <details markdown="1">
 <summary>v0.0.34</summary>

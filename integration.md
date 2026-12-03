@@ -4,9 +4,9 @@ title: Integration
 permalink: /integration/
 ---
 
-The Pivot HA integration provisions all required entities for a Pivot device, handles button toggle and spoken announcements natively, and shows a one-time notification on first setup with links to import the optional timer blueprints.
+The Pivot HA integration provisions all required entities for a Pivot device, handles button toggle and spoken announcements natively, and runs the timer on the Voice PE's own Home Assistant timers.
 
-> **Requires Home Assistant 2026.11 or later**, for the Marketplace it installs from.
+> **Requires Home Assistant 2026.12 or later.** The timer runs on the Voice PE's own Home Assistant timers, which arrived in 2026.12.
 
 Install from the Marketplace (**Settings → Marketplace → Add from link**) using [alistairmerritt/pivot-integration](https://github.com/alistairmerritt/pivot-integration). See [Getting started](/pivot/getting-started/#step-4-install-the-pivot-integration). For a full breakdown of what the integration does, what it reads, and what it writes, see the [Architecture](/pivot/architecture/) page.
 
@@ -50,14 +50,14 @@ Install from the Marketplace (**Settings → Marketplace → Add from link**) us
 | `text.{device_suffix}_bank_2_entity` | Entity assigned to Bank 2 |
 | `text.{device_suffix}_bank_3_entity` | Entity assigned to Bank 3 |
 | `text.{device_suffix}_bank_4_entity` | Entity assigned to Bank 4 |
-| `text.{device_suffix}_tts_entity` | TTS service used by announcements and the Timer blueprint (diagnostic, written from integration settings) |
-| `text.{device_suffix}_media_player_entity` | Speaker used by announcements and the Timer blueprint (diagnostic, written from integration settings) |
+| `text.{device_suffix}_tts_entity` | TTS service used by announcements and the timer (diagnostic, written from integration settings) |
+| `text.{device_suffix}_media_player_entity` | Speaker used by announcements and the timer (diagnostic, written from integration settings) |
 
 > **Bank assignments live in these text inputs.** The `bank_N_entity` text entities are the single source of truth for what each bank controls. The configure dialog (**Settings → Devices & Services → Pivot → Configure**) is a convenient editor for them – with an entity picker and the timer-bank selector – but editing the text inputs directly is fully supported and persists across restarts. That includes changing them **from automations**: for example, an automation can point a bank at different lights depending on the time of day. One caveat: the field validates the entity ID *format* but not that the entity exists, so a typo leaves the bank silently doing nothing – the configure dialog's picker avoids this.
 
-> **Reserved value:** Setting a bank entity to `timer` (lowercase) marks that bank as a timer bank for use with the [Pivot Timer blueprint](/pivot/timer/). When the timer is idle, the knob sets the duration – turning it adjusts the countdown length and announces the selected time when the knob settles. While running, the LED gauge shows the remaining time as a live countdown managed by the blueprint. Any other value is treated as a Home Assistant entity ID.
+> **Reserved value:** Setting a bank entity to `timer` (lowercase) makes that bank the [timer](/pivot/timer/) bank. When no timer is running, the knob sets the duration and Pivot says the selected time when the knob settles; a press starts, pauses or resumes, and a hold cancels. Any other value is treated as a Home Assistant entity ID.
 
-> **TTS and media player entities** are written automatically from the values you configure in the integration settings (**Settings → Devices & Services → Pivot → your device → Configure**). The announcement logic and Timer blueprint read from these entities at runtime – you only need to set TTS and speaker once, in the configure dialog.
+> **TTS and media player entities** are written automatically from the values you configure in the integration settings (**Settings → Devices & Services → Pivot → your device → Configure**). You only need to set TTS and speaker once, in the configure dialog. Pivot uses them for announcements and the timer, and your own automations can read them from these entities.
 
 ### Binary sensor entities
 
@@ -78,15 +78,13 @@ Install from the Marketplace (**Settings → Marketplace → Add from link**) us
 
 ### Timer entities
 
-These entities are provisioned per device. The duration, state and end entities are **disabled by default**: enable them in the HA entity registry if you want to use the [Pivot Timer](/pivot/timer/) feature. The two restore entities are enabled already.
+Pivot keeps these up to date from the Voice PE's own timers – see the [Timer](/pivot/timer/) page.
 
 | Entity | Purpose |
 | --- | --- |
-| `number.{device_suffix}_timer_duration` | Timer duration in minutes (1–60, default 25) |
-| `select.{device_suffix}_timer_state` | Timer state – `idle`, `running`, `paused`, or `alerting` (alarm firing) |
-| `text.{device_suffix}_timer_end` | Internal – stores the countdown end time while the timer is running |
-| `text.{device_suffix}_timer_restore_show_value` | Internal – snapshots Show Control Value so it can be restored after the timer ends (used only if a bank is assigned). Categorised as diagnostic, so it appears in a separate section from the other timer entities on the device page |
-| `text.{device_suffix}_timer_restore_dim` | Internal – snapshots Dim LEDs When Idle so it can be restored after the timer ends. Also diagnostic |
+| `number.{device_suffix}_timer_duration` | The duration the dial sets, in minutes (1–60, default 25) |
+| `select.{device_suffix}_timer_state` | `idle`, `running`, `paused`, or `alerting` (alarm ringing), for the timer the ring shows |
+| `text.{device_suffix}_timer_end` | When that timer ends while it runs, or `P{seconds}` left while it's paused |
 
 > **Do not rename Pivot entity IDs.** The firmware and integration use your `device_suffix` to build entity IDs at runtime. Renaming any of these entities in Home Assistant will break the connection between the firmware and the integration. If you need to label entities more clearly, change the entity's **Name** – not its **Entity ID**.
 
@@ -147,7 +145,7 @@ Value announcements only fire when the knob is physically turned – changes mad
 
 ### Muting announcements
 
-**Mute Announcements** (`switch.{device_suffix}_mute_announcements`) silences all TTS from announcements and the timer blueprint without changing any other setting. Useful for quiet hours or when the device is in a shared space.
+**Mute Announcements** (`switch.{device_suffix}_mute_announcements`) silences all TTS from announcements and the timer without changing any other setting. Useful for quiet hours or when the device is in a shared space.
 
 ---
 
@@ -223,14 +221,6 @@ Fired when the knob sets the timer duration on a timer bank while the timer is i
 | `suffix` | Device suffix |
 | `bank` | The timer bank (1–4) |
 | `duration` | New duration in minutes |
-
-### `pivot_timer_due`
-
-Fired at the moment a running timer reaches its end time. The Pivot - Timer Control blueprint uses it to start the alarm on time. Not fired for a paused or cancelled timer.
-
-| Field | Description |
-| --- | --- |
-| `suffix` | Device suffix |
 
 > See [Custom Automations](/pivot/automations/) for examples using these events.
 

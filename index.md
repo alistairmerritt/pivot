@@ -56,7 +56,7 @@ Pivot consists of two parts that work together, both of which are required for t
 
 **[Pivot firmware](/pivot/firmware/)**: Custom ESPHome firmware you flash to your VPE. It adds four control banks, knob turn handling, LED colour feedback, and sends events to Home Assistant. It can be removed at any time by reinstalling the stock firmware.
 
-**[Pivot integration](/pivot/integration/)**: A Home Assistant integration, installed from the Marketplace, that provisions all the required entities, handles button toggle natively, and offers blueprint files for optional timer automations. See [Architecture](/pivot/architecture/) for a full breakdown of what it does, what it reads, and what it writes. See [Timer](/pivot/timer/) for timer blueprints.
+**[Pivot integration](/pivot/integration/)**: A Home Assistant integration, installed from the Marketplace, that provisions all the required entities, handles button toggle natively, and runs the timer on the Voice PE's own Home Assistant timers. See [Architecture](/pivot/architecture/) for a full breakdown of what it does, what it reads, and what it writes. See [Timer](/pivot/timer/) for the timer.
 
 ---
 

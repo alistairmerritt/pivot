@@ -56,9 +56,8 @@ The integration is split into a small set of modules with defined roles.
 | `mirror.py` | Watches assigned lights and mirrors their colour into the bank colour entity |
 | `device_sync.py` | Pushes settings to the device after Home Assistant starts so they remain correct after a restart |
 | `link_check.py` | Raises a Repairs issue when the entry is linked to a copy of the VPE whose button it can't hear |
-| `timer_due.py` | Fires `pivot_timer_due` at a running timer's end time, so the alarm starts on time |
+| `timers.py` | The timer: runs the dial, the spoken feedback and the timer entities on the Voice PE's own Home Assistant timers |
 | `services.py` | The `pivot.timer_toggle` and `pivot.timer_cancel` actions used by the dashboard cards |
-| `blueprints.py` | Sends a one-time notification on first setup with links to import the optional timer blueprints from GitHub |
 | `cards.py` | Serves the dashboard cards that ship with the integration |
 | `diagnostics.py` | Builds the file for **Download diagnostics** |
 | `config_flow.py` | Setup flow and options flow |
@@ -104,12 +103,11 @@ Pivot also creates shared device-level entities:
 
 ### Timer entities
 
-Timer entities are also created by the integration and are disabled by default:
+Three timer entities show the timer the LED ring is counting down. Pivot keeps them up to date from the Voice PE's timers:
 
 - `number` – timer duration
 - `select` – timer state
 - `text` – timer end time
-- `text` – restore value for Show Control Value (diagnostic)
 
 All entity IDs follow a stable pattern:
 
@@ -119,7 +117,7 @@ They are pinned explicitly so they remain stable across Home Assistant restarts 
 
 ### Why so many entities?
 
-Around forty entities per device, plus four timer entities that are disabled by default, is a fair thing to question.
+Around forty entities per device, plus three timer entities, is a fair thing to question.
 
 The reason is that these entities form the interface between the integration and the firmware.
 
@@ -238,11 +236,9 @@ The settings push makes sure the firmware receives the current values regardless
 
 It also runs when the device connects later and retries with backoff until a successful attempt is confirmed. If the sync cannot complete, Pivot logs a warning.
 
-### Blueprint notification
+### The timer
 
-On first setup, Pivot sends a one-time Home Assistant notification with links to import the optional timer blueprints from GitHub.
-
-The blueprints are not installed or copied automatically. Importing them is optional and user-initiated.
+Home Assistant 2026.12 keeps a Voice PE's timers in a `timer_list` entity on the device. The Voice PE counts them down on its LED ring and rings when one finishes. Pivot doesn't run a countdown of its own: a press on the timer bank calls Home Assistant's timer actions on that entity (create, pause, unpause, cancel), and Pivot follows the entity's changes to keep its three timer entities and the timer bank's gauge in step.
 
 ---
 
@@ -298,7 +294,7 @@ A few things to keep in mind:
 - supported behaviour depends on the assigned entity domain
 - some domains use simple on/off or trigger-style interactions rather than continuous control
 - some behaviour is entity-dependent because different Home Assistant integrations expose different attributes and capabilities
-- the timer blueprints are optional and imported separately — they are not required for Pivot to work
+- the timer needs Home Assistant 2026.12 or later, which is where the Voice PE's timers come from
 - firmware and integration versions should be kept in sync — see the compatibility table on the [Changelog](/pivot/changelog/) page
 
 The goal is not to abstract every possible Home Assistant entity perfectly. It is to provide a stable, predictable control layer for the supported use cases.

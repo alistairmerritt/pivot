@@ -15,7 +15,7 @@ This guide walks you through everything needed to get Pivot running on a Home As
 - A Home Assistant Voice Preview Edition (VPE)
 - Home Assistant with the ESPHome integration installed
 - The ESPHome Device Builder app (formerly the ESPHome add-on) **with version 2026.10.0 or later** installed
-- Home Assistant 2026.11 or later – the integration installs from the built-in **Marketplace**
+- Home Assistant 2026.12 or later – the integration installs from the built-in **Marketplace**, and the timer runs on the Voice PE's own timers
 - Your WiFi credentials
 
 ## What you'll end up with
@@ -156,7 +156,7 @@ Updates then appear under **Settings → Updates**. Pivot is checked for updates
 1. Go to **Settings → Devices & Services → Add Integration** and search for **Pivot**
 2. Select your VPE from the dropdown
 3. Confirm the firmware and enter the `device_suffix` you used in the firmware YAML
-4. Optionally configure announcements – enable **spoken announcements**, then select a text-to-speech service (TTS) and speaker. This allows Pivot to speak feedback such as bank changes. These settings are also used by the Timer blueprint.
+4. Optionally configure announcements – enable **spoken announcements**, then select a text-to-speech service (TTS) and speaker. This allows Pivot to speak feedback such as bank changes and timer presses.
 
 Pivot will now connect to your device and enable control of the entities you assign in Step 6.
 
@@ -172,7 +172,7 @@ Pivot will now connect to your device and enable control of the entities you ass
 
 The knob will now control each bank's assigned entity value. Button presses will toggle or activate the assigned entity.
 
-> **Optional timer support:** A timer can be set up per device using the **Timer banks** selector on the bank assignment screen. See the [Timer page](/pivot/timer/) for full setup instructions. Timers are not enabled by default – you’ll need to enable them manually. If this is your first time setting up Pivot, you can come back to timer support later. Configuration can be changed at any time.
+> **Optional timer:** choose a **Timer bank** on the bank assignment screen to use the dial as a timer – see [Step 7](#step-7-optional-set-up-a-timer). You can come back to this later.
 
 > **Skipped the entity assignment screen?** You can still assign entities at any time by either setting the `text.{device_suffix}_bank_N_entity` entities directly from your Pivot device page or in your device configuration settings (⚙️).
 
@@ -182,21 +182,7 @@ Pivot is now set up and ready to use. Turn the knob to control the active bank's
 
 ## Step 7. Optional: Set up a timer
 
-Pivot includes optional timer blueprints. These are not required for normal Pivot control. Blueprints are hosted on GitHub and imported via URL into Home Assistant – when you first add a Pivot device, a notification appears with the import links. You can ignore this if you wish.
-
-> **Installing Pivot does not replace the Voice PE's built-in timers.** If you do not install the timer blueprints, commands such as *"set a timer for 10 minutes"* continue to work exactly as they do on the standard Voice PE, including the LED ring countdown and alarm on the device.
->
-> Installing the **Pivot - Timer - Voice** blueprint deliberately 'takes over' those timer phrases and routes them through Pivot's timer instead. This is what enables the extra Pivot features, including knob control of the timer duration, dashboard controls, and voice commands to pause, resume, cancel, or check the remaining time. See the [Timer page](/pivot/timer/) for setup details.
-
-Timers are not enabled by default. Before setting up these blueprints, go to your Pivot device in Home Assistant and enable the required timer entities. See the [Timer page](/pivot/timer/) for full setup instructions.
-
-| Blueprint | Type | Required for timer functionality? | What it does |
-| --- | --- | --- | --- |
-| **Pivot - Timer Control** | Automation | Yes | Required for the timer alarm to fire. Also handles start, pause, resume, LED countdown gauge, and physical button control when a bank is assigned. Set Bank Number to `0` for voice-only use with no bank assigned. |
-| **Pivot - Timer - Voice** | Automation | Optional | Voice control for the timer via Home Assistant Assist – set, pause, resume, cancel, and query remaining time by voice. Requires Timer Control. Bank assignment not required. |
-
-**Pivot - Timer Control** is required for the timer alarm to fire. Set Bank Number to `0` if you have no bank assigned – the alarm and TTS still work, but the LED gauge and physical button control are not available.  
-**Pivot - Timer - Voice** is optional – install it if you want to control the timer by voice. Requires Timer Control to be running (for the alarm to fire), but does not require a bank to be assigned.
+To use the dial as a timer, choose a **Timer bank** on the bank assignment screen (**Configure**). Turn the dial on that bank to set the time, press to start. Voice timers and dashboards share the same timers, and there's nothing else to install. See the [Timer page](/pivot/timer/) for everything it does.
 
 ---
 
@@ -206,4 +192,4 @@ Timers are not enabled by default. Before setting up these blueprints, go to you
 - [Integration reference](/pivot/integration/) – full entity reference and events
 - [Custom Automations](/pivot/automations/) – blueprints and examples for extending Pivot's functionality
 - [Help](/pivot/help/) – common issues and fixes
-- [Timer setup](/pivot/timer/) – how to set up a countdown timer in Pivot
+- [Timer](/pivot/timer/) – using the dial as a timer

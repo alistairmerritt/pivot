@@ -210,7 +210,7 @@ action:
 
 The trigger uses a plain state change (not filtered by `attribute`/`to`) because ESPHome event entities update their timestamp on every press – if you filter by `to: long_press`, the trigger only fires the first time and ignores all subsequent long presses.
 
-> **Tip:** If you use the Timer feature, long press already cancels a running or paused timer via the Timer blueprint. Both automations will fire simultaneously on a long press while a timer is active. To avoid this, add a condition to the conversation automation checking that the timer is not running or paused.
+> **Tip:** If you use the timer, a long press on the timer bank already cancels a running or paused timer, and this automation would run as well. To avoid that, add a condition so it only runs when the timer bank isn't the active bank.
 
 ---
 
@@ -252,7 +252,7 @@ See the [Timer](/pivot/timer/) page for setup instructions.
 ---
 
 **Is the timer built-in?**
-The timer feature is optional and uses additional entities and automations provided by Pivot. It requires a small amount of setup – see the [Timer](/pivot/timer/) page.
+Yes. It's the Voice PE's own Home Assistant timer, so voice and dashboards share it with the dial. All it needs is a bank set as the timer bank – see the [Timer](/pivot/timer/) page.
 
 ---
 
@@ -418,33 +418,21 @@ Turn **Announce Value** off for banks you turn a lot. The LED ring still shows t
 
 ---
 
-### The timer blueprint triggers when I turn the knob on a bank with a real entity
+### The dial doesn't start the timer
 
-This happens when the timer blueprint is set up on a bank that also has a real entity assigned. The blueprint requires the bank to be set as a timer bank before it will respond – this prevents it from interfering with normally-assigned banks.
+1. Check Control Mode is on and the timer bank is the active bank – presses on other banks, or outside Control Mode, don't touch the timer.
+2. Check the bank is set to `timer` (**Configure → Bank Entity Assignment → Timer bank**).
+3. Check your Voice PE has a **Timers** entity on its device page (**Settings → Devices & Services → ESPHome → your VPE**). It comes with Home Assistant 2026.12.
+4. Look in **Settings → Repairs**. If Pivot says to remove old Pivot timer automations, delete them – Pivot leaves the timer alone while they're switched on.
+5. A press within 3 seconds of stopping an alarm or cancelling a timer is ignored on purpose. Wait a moment and press again.
 
-To fix: go to **Settings → Devices & Services → Pivot → your device → Configure**, step through to the **Bank Entity Assignment** screen, select the correct bank under **Timer bank (optional)**, and save. This clears the entity assignment for that bank automatically.
+### Pivot doesn't say anything when I use the timer
 
----
-
-### The timer gauge (LED ring) does not update while the timer is running
-
-1. Make sure all three timer entities are enabled: `number.{device_suffix}_timer_duration`, `select.{device_suffix}_timer_state`, and `text.{device_suffix}_timer_end`. All three must be enabled for the blueprint to work.
-2. Check the bank entity for the timer bank is set to `timer` (not left blank or set to a real entity).
-3. Confirm the timer automation is enabled – go to **Settings → Automations** and check it is toggled on.
-4. The gauge updates every 30 seconds, not continuously. A brief delay before the first update is normal.
+Pivot's spoken feedback needs a **TTS entity** and **Media player** set in **Configure**, and **Mute Announcements** off. Timers started by voice are confirmed by Assist itself, not by Pivot.
 
 ---
 
 ### File & config issues
-
-### I didn't receive the blueprint import notification
-
-When you first add a Pivot device, Pivot sends a one-time Home Assistant notification with links to import the optional timer blueprints from GitHub. If you missed it:
-
-1. Go to **Settings → Devices & Services → Pivot → your device** and click the ⋮ menu → **Reload**. This re-sends the notification if it hasn't been dismissed.
-2. If the notification still doesn't appear, you can import the blueprints manually from the [Timer](/pivot/timer/) page – the import links are listed there.
-
----
 
 ### The `device_suffix` field is greyed out or pre-filled with the wrong value
 

@@ -156,9 +156,9 @@ The duration can be changed from the dashboard even when the timer bank isn't cu
 
 The card also includes a **Silent Timer** switch, which is automatically detected on the Voice Preview Edition.
 
-> **Timer setup is required.** You'll need to have the Pivot – Timer Control blueprint configured and the relevant timer entities enabled. The dashboard uses the `pivot.timer_toggle` and `pivot.timer_cancel` actions directly.
+> **Timer bank needed.** Set a bank as the timer bank (see [Timer](/pivot/timer/)). The dashboard uses the `pivot.timer_toggle` and `pivot.timer_cancel` actions directly.
 >
-> If the timer entities aren't enabled, the card will let you know rather than displaying controls that won't work. See the [Timer](https://alistairmerritt.github.io/pivot/timer/) guide for setup instructions.
+> If the timer entities have been disabled, the card will let you know rather than displaying controls that won't work. See the [Timer](https://alistairmerritt.github.io/pivot/timer/) guide for setup instructions.
 
 ### Settings
 
@@ -296,7 +296,7 @@ Open the card editor and choose your device from the **Pivot device** list. If y
 
 ### The timer controls aren't showing
 
-The timer entities need to be enabled and the Pivot – Timer Control blueprint configured before the dashboard can control them.
+The timer controls show on the bank set as the timer bank. If they still don't show, check the three timer entities (`timer_duration`, `timer_state`, `timer_end`) haven't been disabled on your Pivot device page.
 
-Follow the [Timer](https://alistairmerritt.github.io/pivot/timer/) guide to complete the setup.
+See the [Timer](https://alistairmerritt.github.io/pivot/timer/) guide for setup.
 

@@ -299,9 +299,9 @@ Wireless updates are encrypted with your `api_encryption_key`, and the device re
 Pivot firmware is based on the official Home Assistant Voice PE ESPHome configuration with the following additions and changes:
 
 - `device_suffix` substitution used for all Pivot entity IDs
-- `led_offset` substitution, so the gauge and volume display start from the right LED for how the dial is mounted
+- `led_offset` substitution, so the gauge, volume display and timer countdown start from the right LED for how the dial is mounted
 - Colour globals (`bank_r/g/b_0-3`) with default RGB values per bank, plus a second set holding each bank's configured colour for the Bank Indicator
-- `text_sensor` entries watching the bank colour, configured colour and timer state entities in HA
+- `text_sensor` entries watching the bank colour and configured colour entities in HA
 - LED animation lambdas read from colour globals
 - Active bank sent as `bank + 1` to HA (1-based) to match the integration's number entity range
 - Control Mode added: hold+turn switches bank, turn adjusts the active bank's assigned entity value
