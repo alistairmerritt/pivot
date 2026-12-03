@@ -55,9 +55,15 @@ The integration is split into a small set of modules with defined roles.
 | `announcements.py` | Formats and triggers spoken announcements |
 | `mirror.py` | Watches assigned lights and mirrors their colour into the bank colour entity |
 | `device_sync.py` | Pushes settings to the device after Home Assistant starts so they remain correct after a restart |
+| `link_check.py` | Raises a Repairs issue when the entry is linked to a copy of the VPE whose button it can't hear |
+| `timer_due.py` | Fires `pivot_timer_due` at a running timer's end time, so the alarm starts on time |
+| `services.py` | The `pivot.timer_toggle` and `pivot.timer_cancel` actions used by the dashboard cards |
 | `blueprints.py` | Sends a one-time notification on first setup with links to import the optional timer blueprints from GitHub |
+| `cards.py` | Serves the dashboard cards that ship with the integration |
+| `diagnostics.py` | Builds the file for **Download diagnostics** |
 | `config_flow.py` | Setup flow and options flow |
 | `const.py` | Entity definitions, constants and shared configuration |
+| `entity_base.py` | Shared base for every Pivot entity: unique ID, pinned entity ID and device |
 | platform files | Entity platform implementations such as `number`, `text`, `switch`, `binary_sensor`, `light` and `select` |
 
 The separation is mainly there to keep the integration easier to inspect and reason about. It is still one system, but each module has a narrower role.

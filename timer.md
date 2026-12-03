@@ -313,7 +313,7 @@ This is useful for focus sessions, late-night use, or situations where visual fe
 
 **Setting the duration** – If a bank is assigned, turn the knob while idle to select a duration. The gauge fills to reflect the selected proportion of the maximum range and announces the time when the knob settles. Knob and dashboard durations are in whole minutes – minimum 1 minute. For sub-minute timers, use voice control. You can also set `number.{device_suffix}_timer_duration` directly in HA at any time.
 
-**Gauge sync** – The gauge jumps to 100% the moment the timer starts and syncs every 30 seconds as time runs out. On a typical 25-minute timer this is less than one LED-width per update and looks continuous in practice.
+**Gauge sync** – The gauge jumps to 100% the moment the timer starts and syncs every 30 seconds as time runs out. On a typical 25-minute timer this is less than one LED-width per update and looks continuous in practice. The alarm doesn't wait for a sync – it goes off at the end time.
 
 **Long pressing from another bank** – Long press cancel only fires when the timer bank is the active bank. This is intentional – long press on other banks is left free for custom actions. Switch back to the timer bank first, then long press.
 
@@ -321,7 +321,7 @@ This is useful for focus sessions, late-night use, or situations where visual fe
 
 **Multiple devices** – Create one **Pivot - Timer Control** automation and one **Pivot - Timer - Voice** automation per Pivot device, each with its own suffix and timer ringing switch. The dashboard cards and the `pivot.timer_toggle` / `pivot.timer_cancel` actions need no per-device setup.
 
-**Pausing and resuming** – Remaining time is stored in `text.{device_suffix}_timer_end` and survives HA restarts. If HA restarts while the timer is running and the stored end time has already passed, the countdown sync will detect this within 30 seconds and trigger the finish sequence normally.
+**Pausing and resuming** – Remaining time is stored in `text.{device_suffix}_timer_end` and survives HA restarts. If HA restarts while the timer is running and the stored end time has already passed, the alarm goes off as soon as Pivot has loaded. With a Timer Control blueprint imported before integration v0.0.98, it waits for the next 30-second sync instead.
 
 **Paused auto-cancel** – If the timer is left paused for more than 15 minutes, it resets automatically and `timer_state` returns to `idle`. This prevents the timer from being stuck paused indefinitely.
 
@@ -335,4 +335,6 @@ Home Assistant has a built-in `timer` domain, and it is a reasonable question wh
 
 **The `alerting` state does not exist in the HA timer.** HA's built-in timer has three states: `idle`, `active`, and `paused`. When it finishes it fires a `timer.finished` event and returns to `idle`. Pivot needs a persistent `alerting` state so the firmware knows to hold the LED ring animation and alarm sound until the user actively dismisses it. Even if an HA timer were used for the countdown, `select.{device_suffix}_timer_state` would still be needed to track the alerting phase.
 
-**The stock VPE timer already uses the `timer` domain.** The Voice Preview Edition handles spoken timer commands through Assist, which targets HA timer entities. Introducing Pivot-owned `timer.` entities would create ambiguity about what Assist is controlling, which is exactly the problem the Pivot - Timer - Voice blueprint is designed to resolve cleanly.
+**The stock VPE timer is something else again.** Spoken timers on the Voice Preview Edition don't use `timer.` entities either. They're tied to the device, and since Home Assistant 2026.12 they show up as a **Timers** entity on the VPE's device page, with their own dashboard card. That's what *"set a 5 minute timer"* uses when the Pivot - Timer - Voice blueprint isn't installed.
+
+**Where this is heading.** Those 2026.12 timers are the first built-in option that could replace Pivot's own. The VPE already shows them on the LED ring and rings when they finish, and voice, dashboards and automations all share the same timers. The plan is to move the Pivot timer onto them, keeping the dial for setting the time. They aren't ready for that yet: they're only kept in memory, so a Home Assistant restart loses them, and the Pivot timer doesn't have that problem. Until then, the Pivot timer works as described on this page.

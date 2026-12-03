@@ -301,14 +301,20 @@ Wireless updates are encrypted with your `api_encryption_key`, and the device re
 Pivot firmware is based on the official Home Assistant Voice PE ESPHome configuration with the following additions and changes:
 
 - `device_suffix` substitution used for all Pivot entity IDs
-- 12 colour globals (`bank_r/g/b_0-3`) with default RGB values per bank
-- 4 `text_sensor` entries watching the bank colour text entities in HA
+- `led_offset` substitution, so the gauge and volume display start from the right LED for how the dial is mounted
+- Colour globals (`bank_r/g/b_0-3`) with default RGB values per bank, plus a second set holding each bank's configured colour for the Bank Indicator
+- `text_sensor` entries watching the bank colour, configured colour and timer state entities in HA
 - LED animation lambdas read from colour globals
 - Active bank sent as `bank + 1` to HA (1-based) to match the integration's number entity range
-- Triple press retains sound; double press sound removed
 - Control Mode added: hold+turn switches bank, turn adjusts the active bank's assigned entity value
-- Hold+turn in Normal mode retains stock behaviour – changes the LED ring colour (hue cycling)
-- Secondary scroll behaviour removed
+- Double press toggles Control Mode, with the stock double press sound. Triple press sends its event with no sound
+- Single press is also sent to HA as a `single_press` button event when it isn't stopping something (stock firmware keeps it to itself)
+- Hold+turn in Normal mode always changes the LED ring colour (hue cycling). Stock firmware changes the Sendspin group volume instead while a group is playing – Pivot leaves that out
+- **Timer Ringing** is exposed to HA so a dashboard can stop an alarm, and **Timer Silent Mode** lets the alarm ring with lights only
+- `pivot_sync_settings` actions, which the integration uses to put settings back after a restart
+- Wireless updates must be encrypted with your `api_encryption_key`
+- Logs at `INFO` rather than `DEBUG`
+- Reports itself to HA as Pivot by Made with Merritt, with the firmware version
 - [Disable physical controls](#locking-the-controls) covers Pivot's controls, is visible by default, and still lets a press stop a ringing alarm
 - Passive banks (scene, script, switch, input_boolean, open/close-only cover) ignore the knob. Scene and script banks turn the LEDs off. Banks with an on/off state show it instead: a full ring in the bank colour when on or open, nothing when off or closed. Bank Indicator still fires normally during bank switching.
 
@@ -320,4 +326,4 @@ Home Assistant’s Voice Preview Edition firmware continues to evolve, and new u
 
 Because Pivot is a custom firmware branch, upstream Voice Preview Edition changes will not always appear in Pivot immediately, and some updates may require additional work or testing before they are adopted.
 
-From v0.0.31, Pivot firmware includes every official change up to September 2026, apart from the differences listed above.
+From v0.0.31, Pivot firmware includes every official change up to September 2026, apart from the differences listed above. v0.0.34 also has the official fix for alarms stopping early, from December 2026.

@@ -260,6 +260,8 @@ The timer feature is optional and uses additional entities and automations provi
 
 ## Troubleshooting
 
+If you get stuck, or want to report a bug, download the integration's diagnostics first: **Settings → Devices & Services → Pivot → ⋮ → Download diagnostics**. The file has the device link, the firmware version your VPE reports and the state of every Pivot entity, which covers most of what's needed to work out what's going on. It doesn't include any passwords or keys, so it's fine to attach to a [GitHub issue](https://github.com/alistairmerritt/pivot-integration/issues).
+
 ### Device & flashing
 
 ### The device won't appear when connected via USB for flashing
@@ -436,6 +438,15 @@ To fix: go to **Settings → Devices & Services → Pivot → your device → Co
 2. Check the bank entity for the timer bank is set to `timer` (not left blank or set to a real entity).
 3. Confirm the timer automation is enabled – go to **Settings → Automations** and check it is toggled on.
 4. The gauge updates every 30 seconds, not continuously. A brief delay before the first update is normal.
+
+---
+
+### The timer alarm goes off late
+
+If the alarm starts up to 30 seconds after the timer should have finished, your **Pivot - Timer Control** blueprint is older than integration v0.0.98. Older copies only notice a finished timer at the next 30-second gauge sync.
+
+1. Check the integration is on v0.0.98 or later (**Settings → Updates**).
+2. Go to **Settings → Automations & Scenes → Blueprints**, open the ⋮ menu on **Pivot - Timer Control** and choose **Re-import blueprint**.
 
 ---
 

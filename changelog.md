@@ -28,7 +28,7 @@ permalink: /changelog/
 - **Fix:** Assigning something that is not an entity ID to a bank (for example from a dashboard or automation) was silently ignored. Home Assistant now shows an error saying why.
 - **New:** **Diagnostics.** **Settings → Devices & services → Pivot → ⋮ → Download diagnostics** saves the device link, the firmware version the dial reports, and the state of every Pivot entity, for bug reports. It contains no passwords or keys.
 - **Change:** Bank reassignments no longer run the colour-mirroring logic twice.
-- **Change:** Automated tests expanded from 174 to 200. They pass on Home Assistant 2025.8, 2026.7 and 2026.10, and the integration loads on 2026.12.
+- **Change:** Automated tests expanded from 174 to 200. They pass on Home Assistant 2025.8, 2026.7, 2026.10 and 2026.12.
 - **Known issue (Timer - Voice blueprint):** its phrases apply to **every** voice assistant in your home, not only this Voice PE. See [Timer](/pivot/timer/), Step 4.
 
 </details>

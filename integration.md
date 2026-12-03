@@ -224,6 +224,14 @@ Fired when the knob sets the timer duration on a timer bank while the timer is i
 | `bank` | The timer bank (1–4) |
 | `duration` | New duration in minutes |
 
+### `pivot_timer_due`
+
+Fired at the moment a running timer reaches its end time. The Pivot - Timer Control blueprint uses it to start the alarm on time. Not fired for a paused or cancelled timer.
+
+| Field | Description |
+| --- | --- |
+| `suffix` | Device suffix |
+
 > See [Custom Automations](/pivot/automations/) for examples using these events.
 
 ---
