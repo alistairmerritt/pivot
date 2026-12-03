@@ -15,7 +15,7 @@ This guide walks you through everything needed to get Pivot running on a Home As
 - A Home Assistant Voice Preview Edition (VPE)
 - Home Assistant with the ESPHome integration installed
 - The ESPHome Device Builder app (formerly the ESPHome add-on) **with version 2026.10.0 or later** installed
-- HACS installed in Home Assistant
+- Home Assistant 2025.8 or later. On 2026.11 and later the integration installs from the built-in **Marketplace**; on older versions, from HACS
 - Your WiFi credentials
 
 ## What you'll end up with
@@ -48,7 +48,9 @@ While you're in the ESPHome integration, enable this now before flashing the fir
 2. Find your VPE and click **⚙️ Configure**
 3. Enable **Allow the device to perform Home Assistant actions**
 
-This permission allows the ESPHome device to call Home Assistant services and fire events — specifically, it is what lets the knob control entities, the button toggle them, and Pivot fire its `pivot_bank_changed`, `pivot_knob_turn`, and `pivot_button_press` events. Without it, the firmware can connect to Home Assistant but cannot do anything useful. It does not grant access to credentials, configuration files, or anything outside the scope of normal service calls.
+This permission lets the firmware report back to Home Assistant: each knob turn, bank switch, Control Mode change and alarm dismissal is written to Pivot's own entities. Without it, the firmware can connect to Home Assistant but cannot do anything useful.
+
+> **What this permission allows.** Home Assistant does not limit it to Pivot's entities: a device with it can run any Home Assistant action. Pivot firmware only ever writes to its own `{device_suffix}` entities, and the firmware is a single readable file (see [What the firmware does and does not do](/pivot/firmware/#what-the-firmware-does-and-does-not-do)). Keep your `api_encryption_key` private, as it is what stops anyone else from installing different firmware on the device. A future release aims to remove the need for this permission.
 
 
 ---
@@ -139,10 +141,16 @@ packages:
 
 ## Step 4. Install the Pivot integration
 
-1. In HACS, go to **Integrations → ⋮ → Custom repositories**
-2. Add `https://github.com/alistairmerritt/pivot-integration`, category: **Integration**
-3. Search for **Pivot** and install
+**Home Assistant 2026.11 and later (Marketplace):**
+
+1. Go to **Settings → Marketplace** and select **Add from link** (upper right)
+2. Under **GitHub link**, enter `https://github.com/alistairmerritt/pivot-integration` and select **Add**. If asked, connect GitHub: the Marketplace needs it to add a repository from a link, and to check it for updates
+3. Select **Pivot** in the list, then **Install**
 4. Restart Home Assistant
+
+Updates then appear under **Settings → Updates**. Pivot is checked for updates every 48 hours, and only while the Marketplace is connected to GitHub.
+
+**Older Home Assistant (HACS):** in HACS, go to **Integrations → ⋮ → Custom repositories**, add `https://github.com/alistairmerritt/pivot-integration` with category **Integration**, install **Pivot**, then restart Home Assistant.
 
 
 ---

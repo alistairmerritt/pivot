@@ -399,7 +399,7 @@ Work through these in order:
    **To fix (older versions):** make a note of your bank assignments, then delete your device's entry from the Pivot integration and add it again, choosing the copy of the VPE whose entities are available. At the suffix step, enter the same `device_suffix` as your firmware YAML – the field is pre-filled from the ESPHome name, which may be different.
 
    Either way, if you're sure the unavailable copy is old, delete it from ESPHome first so it can't be picked by mistake.
-5. **Check the integration is up to date** – button toggle is handled natively by the integration. Update via HACS and restart Home Assistant if you are not on the latest version.
+5. **Check the integration is up to date** – button toggle is handled natively by the integration. Update it from **Settings → Updates** (Marketplace, or HACS on older Home Assistant) and restart Home Assistant if you are not on the latest version.
 6. **Check firmware is up to date** – open your device in ESPHome Device Builder and click **Install → Wirelessly** to get the latest firmware.
 
 ---
@@ -488,7 +488,7 @@ Is the VPE showing a revolving blue LED pattern?
             Does pressing the button toggle the entity?
             ├── No
             │   ├── Pivot entry linked to an old copy of the VPE (see "The button press does nothing", step 3)
-            │   ├── Update integration via HACS
+            │   ├── Update integration (Settings → Updates)
             │   └── Update firmware via ESPHome Device Builder
             │
             └── Yes – everything is working

@@ -8,7 +8,7 @@ The Pivot HA integration provisions all required entities for a Pivot device, ha
 
 > **Requires Home Assistant 2025.8.0 or later.** This is a hard requirement: the integration's options flow uses `OptionsFlowWithReload`, which does not exist before 2025.8.0, so on older releases Pivot fails while loading or configuring.
 
-Install via HACS from [alistairmerritt/pivot-integration](https://github.com/alistairmerritt/pivot-integration). For a full breakdown of what the integration does, what it reads, and what it writes, see the [Architecture](/pivot/architecture/) page.
+Install from the Marketplace (**Settings → Marketplace → Add from link**; HACS on Home Assistant before 2026.11) using [alistairmerritt/pivot-integration](https://github.com/alistairmerritt/pivot-integration). See [Getting started](/pivot/getting-started/#step-4-install-the-pivot-integration). For a full breakdown of what the integration does, what it reads, and what it writes, see the [Architecture](/pivot/architecture/) page.
 
 ---
 

@@ -16,7 +16,7 @@ The cards are included with the Pivot integration – there's no additional comp
 
 ## Adding the cards
 
-Once you've installed the Pivot integration through HACS, you can add the cards to any Home Assistant dashboard.
+Once you've installed the Pivot integration (from the Marketplace, or HACS on older Home Assistant), you can add the cards to any Home Assistant dashboard.
 
 1. Restart Home Assistant after installing Pivot.
 2. Reload your dashboard in the browser. If you're using the Home Assistant companion app, close and reopen it.
@@ -282,7 +282,7 @@ If you want more control over their appearance, Pivot includes a number of CSS v
 
 ### The Pivot cards don't appear in the card picker
 
-Make sure the Pivot integration has been installed through HACS and Home Assistant has been restarted.
+Make sure the Pivot integration has been installed (from the Marketplace, or HACS on older Home Assistant) and Home Assistant has been restarted.
 
 Try reloading the dashboard in your browser. If you're using the companion app, close it completely and reopen it.
 

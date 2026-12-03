@@ -110,6 +110,8 @@ Once assigned, turn the knob to set a duration (the gauge shows the selected pro
 
 By default, spoken timer commands on the VPE use the stock Home Assistant timer behaviour – they are handled by the Assist pipeline and are completely independent of Pivot. **Installing this blueprint is the only thing that changes that.** If you skip this step, voice timers continue to work exactly as they did before.
 
+> **This blueprint affects every voice assistant in your home, not just this Voice PE.** Home Assistant checks an automation's phrases before its own timer commands, for every voice assistant: other Voice PEs, phones, the Assist dialog. On anything other than this Voice PE, the automation does nothing and Assist just answers "Done", so *"set a 5 minute timer"* sets **no** timer there. If you use voice timers on other devices, skip this blueprint for now. A future Pivot release moves the Pivot timer onto Home Assistant's own timers, which removes the conflict.
+
 You have two options:
 
 - **Do nothing** – spoken timer commands continue to use the stock VPE timer. The Pivot timer (knob, gauge, dashboard) and the stock voice timer remain separate.

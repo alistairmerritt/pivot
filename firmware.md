@@ -146,7 +146,7 @@ That's it – no USB, no copying YAML, no manual steps. Each device takes 2–3 
 
 Once a device is running Pivot firmware and is online, every future update is OTA.
 
-> **Note:** HA's Updates page (Settings → Updates) will notify you of new Pivot **integration** releases via HACS, but not firmware changes. Check the [changelog](/pivot/changelog/) to see what's changed.
+> **Note:** HA's Updates page (Settings → Updates) will notify you of new Pivot **integration** releases through the Marketplace (or HACS), but not firmware changes. Check the [changelog](/pivot/changelog/) to see what's changed.
 
 ---
 
@@ -179,7 +179,7 @@ The switch is remembered across restarts, and automations can turn it on and off
 
 ## What the firmware does and does not do
 
-Pivot firmware is built on the official Home Assistant Voice PE configuration, with Pivot's controls added on top. Compared with the upstream file it is based on, **1,338 lines have been added, 146 changed, and no upstream blocks removed**.
+Pivot firmware is built on the official Home Assistant Voice PE configuration, with Pivot's controls added on top. Compared with the upstream configuration it is based on, **every upstream component is present: 88 are unchanged, 16 are adjusted for Pivot, and 83 are added.** This is counted by comparing the two configurations component by component, rather than line by line.
 
 Most of those additions are what make Pivot work: the four-bank logic, LED ring behaviour, and handling for the dial and button.
 
@@ -209,11 +209,11 @@ More detail is available in [SECURITY.md](https://github.com/alistairmerritt/piv
 
 Pivot uses the `voice_kit` component and device sounds from the official [esphome/home-assistant-voice-pe](https://github.com/esphome/home-assistant-voice-pe) repository.
 
-They are pinned to commit `0579e7b` from 7 July 2026. This means the build does not silently start using a newer upstream version — the same configuration continues to build against the same known version.
+They are pinned to commit `db8fe1f` from 17 September 2026. This means the build does not silently start using a newer upstream version — the same configuration continues to build against the same known version.
 
-Neither the component nor the device sounds have changed upstream since that commit, as of 30th September 2026.
+Neither the component nor the device sounds have changed upstream since that commit, as of 3 December 2026.
 
-Changes to the upstream Voice PE configuration are reviewed and brought into Pivot individually rather than being pulled in automatically. The most recent example was the updated LED ring timings included in Pivot firmware v0.0.28.
+Changes to the upstream Voice PE configuration are reviewed and brought into Pivot individually rather than being pulled in automatically. The most recent example is the alarm-timeout fix in Pivot firmware v0.0.34.
 
 ### You can check it yourself
 
@@ -221,7 +221,7 @@ The firmware is a single readable YAML file, so you can compare it directly with
 
 ```bash
 curl -O https://raw.githubusercontent.com/alistairmerritt/pivot-firmware/stable/home-assistant-voice.yaml
-curl -o upstream.yaml https://raw.githubusercontent.com/esphome/home-assistant-voice-pe/0579e7b9d8504264719c593474c85447253c9dc1/home-assistant-voice.yaml
+curl -o upstream.yaml https://raw.githubusercontent.com/esphome/home-assistant-voice-pe/db8fe1f4c4d22c308430bae556fb5253df958464/home-assistant-voice.yaml
 diff upstream.yaml home-assistant-voice.yaml
 ```
 
@@ -238,6 +238,8 @@ Pivot firmware is based on the official Home Assistant Voice PE ESPHome configur
 The per-device config uses `ref: stable`. The `stable` branch always holds the latest firmware release and only moves when a new version is published, so clicking **Install** gives you the newest release and never unreleased work. `refresh: 0s` makes ESPHome check for a new release each time you install – it does **not** auto-flash. Your device only ever updates when you click **Install** in ESPHome Device Builder. Nothing happens silently or automatically.
 
 If you want to stay on a specific version, replace `ref: stable` with its version tag (e.g. `ref: v0.0.28`). Available tags are listed on the [pivot-firmware](https://github.com/alistairmerritt/pivot-firmware/tags) repository on GitHub.
+
+> **Set up before 28 October 2026? Check your `ref`.** Device configs made before then say `ref: main`, which builds whatever was last pushed rather than the latest release. Open the device in ESPHome Device Builder, change `ref: main` to `ref: stable`, and save. Nothing else changes.
 
 ---
 
