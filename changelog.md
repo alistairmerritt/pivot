@@ -8,7 +8,7 @@ permalink: /changelog/
 
 | Firmware | Integration | ESPHome Device Builder | Home Assistant |
 | --- | --- | --- | --- |
-| v0.0.33 | v0.0.97 | 2026.10.0+ | 2025.8.0+* |
+| v0.0.34 | v0.0.98 | 2026.10.0+ | 2025.8.0+* |
 
 **Always run the latest firmware and integration together.** If you update the integration, check the firmware changelog for any matching firmware release.
 
@@ -19,6 +19,19 @@ permalink: /changelog/
 ## Integration
 
 > **Re-import a blueprint when a release says so.** The timer blueprint links on the [Timer page](/timer) follow the latest integration release, so after you update, **Re-import blueprint** in Home Assistant picks up any blueprint fixes listed below. The [Custom Automations page](/automations) blueprints are examples and can be re-imported at any time.
+
+<details markdown="1">
+<summary>v0.0.98</summary>
+
+- **Fix (Timer Control blueprint):** **The alarm rang up to 30 seconds late.** The blueprint only noticed a timer had finished at its next 30-second update. Pivot now tells it the moment the timer is due, so the alarm starts on time. With an older blueprint the timer still finishes on the 30-second update. **Requires re-importing the Pivot - Timer Control blueprint.**
+- **Fix:** **A change made elsewhere could leave the dial showing the wrong value.** For two seconds after the knob sets a light, cover or similar, Pivot ignores that entity's updates, because it is still moving to the knob's value. A change made somewhere else in those two seconds, or a light whose fade ended slightly off the knob's value, was never shown. Pivot now checks the entity once more when the two seconds are up.
+- **Fix:** Assigning something that is not an entity ID to a bank (for example from a dashboard or automation) was silently ignored. Home Assistant now shows an error saying why.
+- **New:** **Diagnostics.** **Settings → Devices & services → Pivot → ⋮ → Download diagnostics** saves the device link, the firmware version the dial reports, and the state of every Pivot entity, for bug reports. It contains no passwords or keys.
+- **Change:** Bank reassignments no longer run the colour-mirroring logic twice.
+- **Change:** Automated tests expanded from 174 to 200. They pass on Home Assistant 2025.8, 2026.7 and 2026.10, and the integration loads on 2026.12.
+- **Known issue (Timer - Voice blueprint):** its phrases apply to **every** voice assistant in your home, not only this Voice PE. See [Timer](/pivot/timer/), Step 4.
+
+</details>
 
 <details markdown="1">
 <summary>v0.0.97</summary>
@@ -871,6 +884,13 @@ permalink: /changelog/
 ---
 
 ## Firmware
+
+<details markdown="1">
+<summary>v0.0.34</summary>
+
+- **Fix:** **An alarm could stop by itself.** Every alarm stops on its own after 15 minutes, and that countdown kept running after you dismissed it. If another alarm started within those 15 minutes, the old countdown ended the new one early, and a Pivot timer then reset to idle as if you had dismissed it. The countdown now stops with the alarm. This is the same fix as the official Voice PE firmware ([#677](https://github.com/esphome/home-assistant-voice-pe/pull/677)).
+
+</details>
 
 <details markdown="1">
 <summary>v0.0.33</summary>
