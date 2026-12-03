@@ -8,7 +8,7 @@ permalink: /changelog/
 
 | Firmware | Integration | ESPHome Device Builder | Home Assistant |
 | --- | --- | --- | --- |
-| v0.0.35 | v0.0.99 | 2026.10.0+ | 2026.12.0+* |
+| v0.0.36 | v0.0.100 | 2026.10.0+ | 2026.12.0+* |
 
 **Always run the latest firmware and integration together.** If you update the integration, check the firmware changelog for any matching firmware release.
 
@@ -19,6 +19,18 @@ permalink: /changelog/
 ## Integration
 
 > **Re-import a blueprint when a release says so.** The timer blueprint links on the [Timer page](/timer) follow the latest integration release, so after you update, **Re-import blueprint** in Home Assistant picks up any blueprint fixes listed below. The [Custom Automations page](/automations) blueprints are examples and can be re-imported at any time.
+
+<details markdown="1">
+<summary>v0.0.100</summary>
+
+- **Fix:** **A timer Home Assistant no longer had could stay on the ring.** After a Home Assistant restart with a timer running, or a timer finishing while the dial was offline, the dial kept its copy of the timer at 0:00 and the ring showed it instead of the gauge, on every bank, until the dial restarted. With firmware v0.0.36 the dial drops its timers whenever Home Assistant connects, and Pivot sends it the live ones again, so the countdown comes straight back after a Wi-Fi drop or a dial restart.
+- **Fix:** Stopping the alarm from a dashboard no longer switches the dial to the timer bank first, which could speak the bank's name over the alarm. Switching to the timer bank for a dashboard start isn't announced either.
+- **Fix:** Pointing a bank at the timer while one is running shows the time left straight away.
+- **Fix:** A thermostat that only takes a low/high range is now a passive bank. Home Assistant refuses a single temperature for it, so every turn of the knob logged an error and did nothing.
+- **Fix:** Pivot follows the Voice PE's timer list if its entity ID is renamed.
+- **Change:** The timer end time is written in whole seconds.
+
+</details>
 
 <details markdown="1">
 <summary>v0.0.99</summary>
@@ -897,6 +909,14 @@ permalink: /changelog/
 ---
 
 ## Firmware
+
+<details markdown="1">
+<summary>v0.0.36</summary>
+
+- **Fix:** The dial drops its copies of timers whenever Home Assistant connects (integration v0.0.100 sends the live ones again). A timer Home Assistant no longer had – after a restart, or one that finished while the dial was offline – stayed on the ring at 0:00 and hid the gauge on every bank until the dial restarted.
+- **Fix:** With one timer paused and another running, the ring could show the paused one, frozen, instead of the running one.
+
+</details>
 
 <details markdown="1">
 <summary>v0.0.35</summary>

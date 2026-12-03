@@ -63,10 +63,10 @@ Install from the Marketplace (**Settings → Marketplace → Add from link**) us
 
 | Entity | Purpose |
 | --- | --- |
-| `binary_sensor.{device_suffix}_bank_1_passive` | On when Bank 1 entity is a scene, script, switch, input_boolean or open/close-only cover (knob disabled) |
-| `binary_sensor.{device_suffix}_bank_2_passive` | On when Bank 2 entity is a scene, script, switch, input_boolean or open/close-only cover (knob disabled) |
-| `binary_sensor.{device_suffix}_bank_3_passive` | On when Bank 3 entity is a scene, script, switch, input_boolean or open/close-only cover (knob disabled) |
-| `binary_sensor.{device_suffix}_bank_4_passive` | On when Bank 4 entity is a scene, script, switch, input_boolean or open/close-only cover (knob disabled) |
+| `binary_sensor.{device_suffix}_bank_1_passive` | On when Bank 1 entity is a scene, script, switch, input_boolean, open/close-only cover or range-only thermostat (knob disabled) |
+| `binary_sensor.{device_suffix}_bank_2_passive` | On when Bank 2 entity is a scene, script, switch, input_boolean, open/close-only cover or range-only thermostat (knob disabled) |
+| `binary_sensor.{device_suffix}_bank_3_passive` | On when Bank 3 entity is a scene, script, switch, input_boolean, open/close-only cover or range-only thermostat (knob disabled) |
+| `binary_sensor.{device_suffix}_bank_4_passive` | On when Bank 4 entity is a scene, script, switch, input_boolean, open/close-only cover or range-only thermostat (knob disabled) |
 
 ### Colour entities
 
@@ -158,7 +158,7 @@ When an assigned entity is changed externally – by a voice command, another da
 | `light` | Brightness % | Toggle on/off |
 | `media_player` | Volume (0–100%) | Play/pause |
 | `fan` | Speed % | Toggle on/off |
-| `climate` | Temperature (entity min – max) | Toggle on/off |
+| `climate` | Temperature (entity min – max). A thermostat that only takes a low/high range is passive | Toggle on/off |
 | `cover` (accepts a position – blinds, shutters) | Position % | Toggle open/close |
 | `cover` (open/close only – most garage doors) | – | Toggle open/close |
 | `input_number` / `number` | Value scaled to entity min – max | – |
@@ -166,7 +166,7 @@ When an assigned entity is changed externally – by a voice command, another da
 | `scene` | – | Activate |
 | `script` | – | Run |
 
-> **Passive banks.** Switches, input_booleans, scenes, scripts and open/close-only covers are passive: there is no value for the knob to control, so the knob does nothing and the button does the work. Whether a cover is open/close-only is decided by whether it accepts a position (its `SET_POSITION` feature), not by whether it reports one.
+> **Passive banks.** Switches, input_booleans, scenes, scripts and open/close-only covers are passive: there is no value for the knob to control, so the knob does nothing and the button does the work. Whether a cover is open/close-only is decided by whether it accepts a position (its `SET_POSITION` feature), not by whether it reports one. A thermostat that only takes a low/high range (no single target temperature) is passive too: the knob can't set it, and its ring stays off.
 >
 > **Passive banks with an on/off state show it on the ring.** For a switch, input_boolean or open/close-only cover, the ring is a full circle in the bank colour when the entity is on or open, and off when it is off or closed. It updates live, however the entity changes. Scene and script banks have no state, so their LEDs stay off. The bank colour ring still appears briefly while pressing and turning to switch banks as normal.
 
@@ -190,7 +190,7 @@ Fired whenever the active bank changes.
 
 ### `pivot_knob_turn`
 
-Fired whenever the knob is turned in Control Mode – except on passive banks (scenes, scripts, switches, input_booleans and open/close-only covers), where the knob does nothing, and on a timer bank, which fires `pivot_timer_duration_set` instead.
+Fired whenever the knob is turned in Control Mode – except on passive banks (scenes, scripts, switches, input_booleans, open/close-only covers and range-only thermostats), where the knob does nothing, and on a timer bank, which fires `pivot_timer_duration_set` instead.
 
 | Field | Description |
 | --- | --- |

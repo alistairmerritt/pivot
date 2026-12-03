@@ -313,8 +313,10 @@ Pivot firmware is based on the official Home Assistant Voice PE ESPHome configur
 - Wireless updates must be encrypted with your `api_encryption_key`
 - Logs at `INFO` rather than `DEBUG`
 - Reports itself to HA as Pivot by Made with Merritt, with the firmware version
+- Drops its copies of timers whenever Home Assistant connects, and Pivot sends the live ones again, so a timer Home Assistant no longer has (after a restart) can't stay on the ring
+- The ring shows the running timer that finishes first, never a paused one
 - [Disable physical controls](#locking-the-controls) covers Pivot's controls, is visible by default, and still lets a press stop a ringing alarm
-- Passive banks (scene, script, switch, input_boolean, open/close-only cover) ignore the knob. Scene and script banks turn the LEDs off. Banks with an on/off state show it instead: a full ring in the bank colour when on or open, nothing when off or closed. Bank Indicator still fires normally during bank switching.
+- Passive banks (scene, script, switch, input_boolean, open/close-only cover, range-only thermostat) ignore the knob. Scene and script banks turn the LEDs off. Banks with an on/off state show it instead: a full ring in the bank colour when on or open, nothing when off or closed. Bank Indicator still fires normally during bank switching.
 
 All standard VPE functionality (voice assistant, wake word, mute button, LED colour change, etc.) remains intact.
 

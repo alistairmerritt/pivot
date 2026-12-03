@@ -379,7 +379,7 @@ Work through these in order:
 
 1. **Check the controls aren't locked** – on the Voice PE's device page, **Disable physical controls** must be off. See [Locking the controls](/pivot/firmware/#locking-the-controls).
 2. **Check bank assignment** – go to **Settings → Devices & Services → Pivot → your device → Configure** and confirm the active bank has an entity assigned.
-3. **Check the entity domain** – the entity must be a supported type: light, fan, media player, climate, number, input_number, or a cover that accepts a position. Scenes, scripts, switches and open/close-only covers such as most garage doors are passive (knob does nothing, button only).
+3. **Check the entity domain** – the entity must be a supported type: light, fan, media player, climate, number, input_number, or a cover that accepts a position. Scenes, scripts, switches, open/close-only covers such as most garage doors, and thermostats that only take a low/high range are passive (knob does nothing, button only).
 4. **Check Control Mode is on** – go to **Settings → Devices & Services → Pivot → your device** and check that the **Control Mode** switch is on. You can also toggle it with a double press on the button.
 5. **If the button works but the knob doesn't** – the `device_suffix` in your firmware YAML probably doesn't match the integration. See [The device suffix mismatch](#the-device-suffix-mismatch--entities-have-wrong-ids).
 
