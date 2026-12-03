@@ -6,9 +6,9 @@ permalink: /integration/
 
 The Pivot HA integration provisions all required entities for a Pivot device, handles button toggle and spoken announcements natively, and shows a one-time notification on first setup with links to import the optional timer blueprints.
 
-> **Requires Home Assistant 2025.8.0 or later.** This is a hard requirement: the integration's options flow uses `OptionsFlowWithReload`, which does not exist before 2025.8.0, so on older releases Pivot fails while loading or configuring.
+> **Requires Home Assistant 2026.11 or later**, for the Marketplace it installs from.
 
-Install from the Marketplace (**Settings → Marketplace → Add from link**; HACS on Home Assistant before 2026.11) using [alistairmerritt/pivot-integration](https://github.com/alistairmerritt/pivot-integration). See [Getting started](/pivot/getting-started/#step-4-install-the-pivot-integration). For a full breakdown of what the integration does, what it reads, and what it writes, see the [Architecture](/pivot/architecture/) page.
+Install from the Marketplace (**Settings → Marketplace → Add from link**) using [alistairmerritt/pivot-integration](https://github.com/alistairmerritt/pivot-integration). See [Getting started](/pivot/getting-started/#step-4-install-the-pivot-integration). For a full breakdown of what the integration does, what it reads, and what it writes, see the [Architecture](/pivot/architecture/) page.
 
 ---
 
@@ -170,7 +170,7 @@ When an assigned entity is changed externally – by a voice command, another da
 
 > **Passive banks.** Switches, input_booleans, scenes, scripts and open/close-only covers are passive: there is no value for the knob to control, so the knob does nothing and the button does the work. Whether a cover is open/close-only is decided by whether it accepts a position (its `SET_POSITION` feature), not by whether it reports one.
 >
-> **Passive banks with an on/off state show it on the ring.** For a switch, input_boolean or open/close-only cover, the ring is a full circle in the bank colour when the entity is on or open, and off when it is off or closed. It updates live, however the entity changes. Scene and script banks have no state, so their LEDs stay off. The bank colour ring still appears briefly while pressing and turning to switch banks as normal. The status ring needs integration v0.0.90 and firmware v0.0.27; with older firmware, passive banks show no LEDs.
+> **Passive banks with an on/off state show it on the ring.** For a switch, input_boolean or open/close-only cover, the ring is a full circle in the bank colour when the entity is on or open, and off when it is off or closed. It updates live, however the entity changes. Scene and script banks have no state, so their LEDs stay off. The bank colour ring still appears briefly while pressing and turning to switch banks as normal.
 
 ---
 
@@ -258,7 +258,7 @@ Automations triggered by these events always stack on top of built-in behaviour 
 
 Each Pivot entry is linked to one ESPHome device – the one it takes button presses from. If the VPE is added to Home Assistant again (re-adopted in ESPHome, reset, or first added by IP address and later by name), it becomes a new device and the entry stays linked to the old one: the knob keeps working, but button presses and triple-press announcements stop.
 
-To re-link it (integration v0.0.91 and later), go to **Settings → Devices & Services → Pivot**, open the menu (⋮) on the entry, choose **Reconfigure**, and pick the device whose button is available – copies whose button is unavailable are marked. Only the link changes: the suffix, bank assignments and all settings are kept. The firmware on the device you pick must use the same `device_suffix`.
+To re-link it, go to **Settings → Devices & Services → Pivot**, open the menu (⋮) on the entry, choose **Reconfigure**, and pick the device whose button is available – copies whose button is unavailable are marked. Only the link changes: the suffix, bank assignments and all settings are kept. The firmware on the device you pick must use the same `device_suffix`.
 
 **Pivot warns you when this happens.** A notice appears in **Settings → Repairs** when the linked device or its button no longer exists, or when the device is clearly online – it just sent a knob turn or bank switch – but the button Pivot is listening to has been unavailable for over a minute. A VPE that is simply switched off never triggers it. The notice clears itself once the button can be heard again.
 

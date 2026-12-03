@@ -26,7 +26,6 @@ The timer is built around three blueprints. One is required; the others are opti
 | --- | --- | --- | --- |
 | **Pivot - Timer Control** | Yes | Manages the countdown and fires the alarm. Also handles physical button control and the LED gauge when a bank is assigned. | [Import Blueprint](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Falistairmerritt%2Fpivot-integration%2Fstable%2Fblueprints%2Fautomation%2Fpivot_timer.yaml) |
 | **Pivot - Timer - Voice** | Optional | Voice control via Home Assistant Assist. Set, start, pause, resume, cancel, dismiss, and query the timer by speaking to the device. | [Import Blueprint](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Falistairmerritt%2Fpivot-integration%2Fstable%2Fblueprints%2Fautomation%2Fpivot_timer_voice.yaml) |
-| **Pivot - Timer Toggle Script** | Not needed from v0.0.93 | Dashboard helper for Pivot v0.0.92 and earlier. From v0.0.93 the [Pivot dashboard cards](/pivot/dashboard/) and the `pivot.timer_toggle` action do the same without a script. | [Import Blueprint](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Falistairmerritt%2Fpivot-integration%2Fstable%2Fblueprints%2Fscript%2Fpivot_timer_toggle.yaml) |
 
 **Pivot - Timer Control is always required**, even if you only plan to use voice control. It manages the countdown and is what sets the alarm state when time runs out. Without it, a running timer simply expires silently.
 
@@ -44,7 +43,7 @@ Bank assignment is optional. Without a bank, the alarm still fires and TTS annou
 - **Long press** – cancel and reset (only when the timer bank is active; long press on other banks is left free for custom actions)
 - **Gauge LEDs** – fill to 100% on start and drain to 0% as time runs out; the device switches to the timer bank automatically when the alarm fires
 - **Show Control Value** – automatically turned on for the duration of the timer (so the gauge stays visible) if it wasn't already on, and restored to its previous state when the timer ends, is cancelled, or auto-cancels after being paused for 15 minutes. If it was already on before the timer started, it's left on
-- **Dim LEDs When Idle** – turned off while the timer runs, so the countdown stays bright, and on while it's paused. Put back to your setting when the timer ends, however it ends (after an alarm, this needs firmware v0.0.30 or later)
+- **Dim LEDs When Idle** – turned off while the timer runs, so the countdown stays bright, and on while it's paused. Put back to your setting when the timer ends, however it ends
 
 ---
 
@@ -159,7 +158,7 @@ Number values (`{n}`, `{h}`, `{m}`) accept both digits (*"5"*) and words (*"five
 
 ### Step 5. Optional: add dashboard control
 
-The easiest way is the [Pivot dashboard cards](/pivot/dashboard/) (Pivot v0.0.93 and later): a bank set to `timer` shows the countdown, play/pause, cancel, the 15/30/45/60-minute presets and the Silent Timer switch, with nothing else to set up.
+The easiest way is the [Pivot dashboard cards](/pivot/dashboard/): a bank set to `timer` shows the countdown, play/pause, cancel, the 15/30/45/60-minute presets and the Silent Timer switch, with nothing else to set up.
 
 To build your own controls, call Pivot's timer actions from any card. They press the timer bank the same way the physical button does: **`pivot.timer_toggle`** starts, pauses, resumes or dismisses, and **`pivot.timer_cancel`** cancels. Both switch the device to its timer bank first. `device` is your device suffix; `bank` is optional and defaults to the bank set to `timer`. **Pivot - Timer Control** (Step 2) must already be running.
 
@@ -181,26 +180,6 @@ hold_action:
     device: ha_voice_lounge
 ```
 
-> **Re-import Pivot - Timer Control after updating to v0.0.93.** Earlier versions of the blueprint ignored a cancel sent from a dashboard. `pivot.timer_cancel` still resets the timer with an older blueprint, but without the spoken "Timer cancelled".
-
-<details markdown="1">
-<summary>Pivot v0.0.92 and earlier: the Timer Toggle Script</summary>
-
-Import the [**Pivot - Timer Toggle Script**](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Falistairmerritt%2Fpivot-integration%2Fstable%2Fblueprints%2Fscript%2Fpivot_timer_toggle.yaml) blueprint, then go to **Settings → Automations & Scenes → Scripts**, click **Add Script**, and select **Pivot - Timer Toggle Script**. Keep the script ID `pivot_timer_toggle`: cards call `script.pivot_timer_toggle` directly.
-
-```yaml
-tap_action:
-  action: perform-action
-  perform_action: script.turn_on
-  target:
-    entity_id: script.pivot_timer_toggle
-  data:
-    variables:
-      device_suffix: ha_voice_lounge
-      bank: 2
-```
-
-</details>
 
 ---
 
@@ -321,7 +300,7 @@ This is useful for focus sessions, late-night use, or situations where visual fe
 
 **Multiple devices** – Create one **Pivot - Timer Control** automation and one **Pivot - Timer - Voice** automation per Pivot device, each with its own suffix and timer ringing switch. The dashboard cards and the `pivot.timer_toggle` / `pivot.timer_cancel` actions need no per-device setup.
 
-**Pausing and resuming** – Remaining time is stored in `text.{device_suffix}_timer_end` and survives HA restarts. If HA restarts while the timer is running and the stored end time has already passed, the alarm goes off as soon as Pivot has loaded. With a Timer Control blueprint imported before integration v0.0.98, it waits for the next 30-second sync instead.
+**Pausing and resuming** – Remaining time is stored in `text.{device_suffix}_timer_end` and survives HA restarts. If HA restarts while the timer is running and the stored end time has already passed, the alarm goes off as soon as Pivot has loaded.
 
 **Paused auto-cancel** – If the timer is left paused for more than 15 minutes, it resets automatically and `timer_state` returns to `idle`. This prevents the timer from being stuck paused indefinitely.
 

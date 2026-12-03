@@ -93,7 +93,7 @@ No. The Getting Started guide walks through the process step-by-step.
 ---
 
 **How do I point a Pivot device at a different VPE?**
-Use **Reconfigure** (integration v0.0.91 and later). You need this when the VPE has been added to Home Assistant again – re-adopted in ESPHome, reset, or first added by IP address and later by name. That makes it a new device, and your Pivot entry stays linked to the old one, so the knob keeps working but the button stops.
+Use **Reconfigure**. You need this when the VPE has been added to Home Assistant again – re-adopted in ESPHome, reset, or first added by IP address and later by name. That makes it a new device, and your Pivot entry stays linked to the old one, so the knob keeps working but the button stops.
 
 1. Go to **Settings → Devices & Services → Pivot**.
 2. Find your device's entry and open its menu (⋮).
@@ -106,8 +106,6 @@ Use **Reconfigure** (integration v0.0.91 and later). You need this when the VPE 
 **What to update afterwards:** anything pointing at the *old* device's button entity directly – the **Button event entity** input of your Pivot Timer automation, and any automation of your own that triggers on that entity. Automations using the `pivot_button_press` event need no change.
 
 The firmware on the device you choose must use the same `device_suffix`, because Reconfigure does not change it – see [The device suffix mismatch](#the-device-suffix-mismatch--entities-have-wrong-ids).
-
-On integration versions before v0.0.91 there is no Reconfigure: delete the device's entry from the Pivot integration and add it again.
 
 ---
 
@@ -144,7 +142,7 @@ Each bank's colour can be customised from within Home Assistant, so you can choo
 **Why do the LEDs turn off on some banks?**
 If a bank is assigned to a scene or script, there is no value or state to display, so the LED ring briefly shows the bank colour when selected, then turns off.
 
-Switches, input_booleans and open/close-only covers (such as most garage doors) are different: the ring shows their state – a full circle in the bank colour when on or open, and off when off or closed. So on those banks, a dark ring means the entity is off or closed. This needs integration v0.0.90 and firmware v0.0.27 – with older firmware, these banks also turn the LEDs off.
+Switches, input_booleans and open/close-only covers (such as most garage doors) are different: the ring shows their state – a full circle in the bank colour when on or open, and off when off or closed. So on those banks, a dark ring means the entity is off or closed.
 
 ---
 
@@ -225,7 +223,7 @@ Yes. Each device uses a unique identifier, allowing multiple VPE devices to run 
 Mostly, yes – it depends on what you rename:
 
 - **The device's name in Home Assistant** (the name shown on its device page) – always safe.
-- **The device's name in ESPHome** (`device_name` in your YAML) – safe from integration v0.0.91. Older versions kept using the old name when pushing settings to the device after a Home Assistant restart, so the push silently stopped reaching it. If you renamed a device on an older version, update the integration.
+- **The device's name in ESPHome** (`device_name` in your YAML) – safe. Pivot picks up the new name by itself.
 - **Removing the VPE and adding it to Home Assistant again** – this makes it a new device, and the Pivot entry stays linked to the old one: the knob keeps working but the button doesn't. Use **Reconfigure** on the Pivot entry to re-link it – see [How do I point a Pivot device at a different VPE?](#setup--installation) in the FAQ.
 - **Pivot's entity IDs** – never rename these. The firmware finds them by your `device_suffix`, so a renamed entity ID breaks the connection. Change an entity's **Name** instead if you want a clearer label.
 
@@ -392,17 +390,13 @@ Work through these in order:
 1. **Check the controls aren't locked** – on the Voice PE's device page, **Disable physical controls** must be off. See [Locking the controls](/pivot/firmware/#locking-the-controls).
 2. **Check bank assignment** – go to **Settings → Devices & Services → Pivot → your device → Configure** and confirm the active bank has an entity assigned.
 3. **Check Control Mode is on** – the button only toggles entities in Control Mode. Double press to toggle it on.
-4. **If the knob works but the button doesn't** – the Pivot entry is probably linked to an old copy of your VPE. This happens when the VPE is added to Home Assistant again: re-adopting it in ESPHome, re-adding it after a reset, or first adding it by IP address and later by name. The knob keeps working because it finds Pivot's entities by suffix, but button presses are matched to the specific device the Pivot entry was set up with – and that device no longer exists. Triple-press announcements go quiet for the same reason. From integration v0.0.91, Home Assistant tells you: a notice appears in **Settings → Repairs** saying Pivot can't hear the button.
+4. **If the knob works but the button doesn't** – the Pivot entry is probably linked to an old copy of your VPE. This happens when the VPE is added to Home Assistant again: re-adopting it in ESPHome, re-adding it after a reset, or first adding it by IP address and later by name. The knob keeps working because it finds Pivot's entities by suffix, but button presses are matched to the specific device the Pivot entry was set up with – and that device no longer exists. Triple-press announcements go quiet for the same reason. Home Assistant tells you: a notice appears in **Settings → Repairs** saying Pivot can't hear the button.
 
    **To check:** go to **Settings → Devices & Services → ESPHome**. If your VPE appears twice, the copy whose entities are all unavailable is the old one. You can also open **Developer Tools → States**, find your VPE's `event.…_button_press` entity and press the button: if its time updates but nothing toggles, this is the cause.
 
-   **To fix (integration v0.0.91 and later):** re-link the entry with **Reconfigure** – see [How do I point a Pivot device at a different VPE?](#setup--installation) in the FAQ for the steps and for what to update afterwards.
+   **To fix:** re-link the entry with **Reconfigure** – see [How do I point a Pivot device at a different VPE?](#setup--installation) in the FAQ for the steps and for what to update afterwards.
 
-   **To fix (older versions):** make a note of your bank assignments, then delete your device's entry from the Pivot integration and add it again, choosing the copy of the VPE whose entities are available. At the suffix step, enter the same `device_suffix` as your firmware YAML – the field is pre-filled from the ESPHome name, which may be different.
-
-   Either way, if you're sure the unavailable copy is old, delete it from ESPHome first so it can't be picked by mistake.
-5. **Check the integration is up to date** – button toggle is handled natively by the integration. Update it from **Settings → Updates** (Marketplace, or HACS on older Home Assistant) and restart Home Assistant if you are not on the latest version.
-6. **Check firmware is up to date** – open your device in ESPHome Device Builder and click **Install → Wirelessly** to get the latest firmware.
+   If you're sure the unavailable copy is old, delete it from ESPHome first so it can't be picked by mistake.
 
 ---
 
@@ -438,15 +432,6 @@ To fix: go to **Settings → Devices & Services → Pivot → your device → Co
 2. Check the bank entity for the timer bank is set to `timer` (not left blank or set to a real entity).
 3. Confirm the timer automation is enabled – go to **Settings → Automations** and check it is toggled on.
 4. The gauge updates every 30 seconds, not continuously. A brief delay before the first update is normal.
-
----
-
-### The timer alarm goes off late
-
-If the alarm starts up to 30 seconds after the timer should have finished, your **Pivot - Timer Control** blueprint is older than integration v0.0.98. Older copies only notice a finished timer at the next 30-second gauge sync.
-
-1. Check the integration is on v0.0.98 or later (**Settings → Updates**).
-2. Go to **Settings → Automations & Scenes → Blueprints**, open the ⋮ menu on **Pivot - Timer Control** and choose **Re-import blueprint**.
 
 ---
 
@@ -498,9 +483,7 @@ Is the VPE showing a revolving blue LED pattern?
             │
             Does pressing the button toggle the entity?
             ├── No
-            │   ├── Pivot entry linked to an old copy of the VPE (see "The button press does nothing", step 3)
-            │   ├── Update integration (Settings → Updates)
-            │   └── Update firmware via ESPHome Device Builder
+            │   └── Pivot entry linked to an old copy of the VPE (see "The button press does nothing", step 4)
             │
             └── Yes – everything is working
 ```

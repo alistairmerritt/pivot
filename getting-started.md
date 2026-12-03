@@ -15,7 +15,7 @@ This guide walks you through everything needed to get Pivot running on a Home As
 - A Home Assistant Voice Preview Edition (VPE)
 - Home Assistant with the ESPHome integration installed
 - The ESPHome Device Builder app (formerly the ESPHome add-on) **with version 2026.10.0 or later** installed
-- Home Assistant 2025.8 or later. On 2026.11 and later the integration installs from the built-in **Marketplace**; on older versions, from HACS
+- Home Assistant 2026.11 or later – the integration installs from the built-in **Marketplace**
 - Your WiFi credentials
 
 ## What you'll end up with
@@ -121,7 +121,7 @@ packages:
 
 <blockquote><strong>WiFi credentials:</strong> The config uses <code>!secret</code> to keep credentials out of the YAML. Add <code>wifi_ssid</code> and <code>wifi_password</code> to your ESPHome <strong>Secrets</strong> file (the key icon in ESPHome Device Builder). If you prefer, you can paste the values directly as plain text instead.</blockquote>
 
-<blockquote><strong>Your API encryption key protects wireless updates too.</strong> Once your device runs Pivot firmware, all future updates can happen wirelessly (though USB is still acceptable too). Every wireless update must be encrypted with the device's <code>api_encryption_key</code>, and the device refuses anything else, so keep the key safe: anyone holding it can control the device and replace its firmware. Use a different key for each device. If the key is missing or isn't a valid key, the build stops with an error rather than producing an unprotected device. The <a href="/pivot/firmware/#ota_password">Firmware</a> page has more detail.</blockquote>
+<blockquote><strong>Your API encryption key protects wireless updates too.</strong> Once your device runs Pivot firmware, all future updates can happen wirelessly (though USB is still acceptable too). Every wireless update must be encrypted with the device's <code>api_encryption_key</code>, and the device refuses anything else, so keep the key safe: anyone holding it can control the device and replace its firmware. Use a different key for each device. If the key is missing or isn't a valid key, the build stops with an error rather than producing an unprotected device. The <a href="/pivot/firmware/#wireless-updates">Firmware</a> page has more detail.</blockquote>
 
 <blockquote><strong>Tip:</strong> Note down your <code>device_suffix</code> and <code>api_encryption_key</code> somewhere safe. You will need the suffix when adding the Pivot integration, and the key for wireless updates and if Home Assistant ever asks for it. If you lose the key, the device needs a USB reflash.</blockquote></li>
 
@@ -141,16 +141,12 @@ packages:
 
 ## Step 4. Install the Pivot integration
 
-**Home Assistant 2026.11 and later (Marketplace):**
-
 1. Go to **Settings → Marketplace** and select **Add from link** (upper right)
 2. Under **GitHub link**, enter `https://github.com/alistairmerritt/pivot-integration` and select **Add**. If asked, connect GitHub: the Marketplace needs it to add a repository from a link, and to check it for updates
 3. Select **Pivot** in the list, then **Install**
 4. Restart Home Assistant
 
 Updates then appear under **Settings → Updates**. Pivot is checked for updates every 48 hours, and only while the Marketplace is connected to GitHub.
-
-**Older Home Assistant (HACS):** in HACS, go to **Integrations → ⋮ → Custom repositories**, add `https://github.com/alistairmerritt/pivot-integration` with category **Integration**, install **Pivot**, then restart Home Assistant.
 
 
 ---
@@ -198,11 +194,9 @@ Timers are not enabled by default. Before setting up these blueprints, go to you
 | --- | --- | --- | --- |
 | **Pivot - Timer Control** | Automation | Yes | Required for the timer alarm to fire. Also handles start, pause, resume, LED countdown gauge, and physical button control when a bank is assigned. Set Bank Number to `0` for voice-only use with no bank assigned. |
 | **Pivot - Timer - Voice** | Automation | Optional | Voice control for the timer via Home Assistant Assist – set, pause, resume, cancel, and query remaining time by voice. Requires Timer Control. Bank assignment not required. |
-| **Pivot - Timer Toggle Script** | Script | Not needed from v0.0.93 | Dashboard helper for Pivot v0.0.92 and earlier. The [Pivot dashboard cards](/pivot/dashboard/) and the `pivot.timer_toggle` action replace it |
 
 **Pivot - Timer Control** is required for the timer alarm to fire. Set Bank Number to `0` if you have no bank assigned – the alarm and TTS still work, but the LED gauge and physical button control are not available.  
-**Pivot - Timer - Voice** is optional – install it if you want to control the timer by voice. Requires Timer Control to be running (for the alarm to fire), but does not require a bank to be assigned.  
-**Pivot - Timer Toggle Script** is only needed on Pivot v0.0.92 and earlier. From v0.0.93 the [Pivot dashboard cards](/pivot/dashboard/) have timer controls built in.
+**Pivot - Timer - Voice** is optional – install it if you want to control the timer by voice. Requires Timer Control to be running (for the alarm to fire), but does not require a bank to be assigned.
 
 ---
 

@@ -16,7 +16,7 @@ The cards are included with the Pivot integration – there's no additional comp
 
 ## Adding the cards
 
-Once you've installed the Pivot integration (from the Marketplace, or HACS on older Home Assistant), you can add the cards to any Home Assistant dashboard.
+Once you've installed the Pivot integration (from the Marketplace), you can add the cards to any Home Assistant dashboard.
 
 1. Restart Home Assistant after installing Pivot.
 2. Reload your dashboard in the browser. If you're using the Home Assistant companion app, close and reopen it.
@@ -156,7 +156,7 @@ The duration can be changed from the dashboard even when the timer bank isn't cu
 
 The card also includes a **Silent Timer** switch, which is automatically detected on the Voice Preview Edition.
 
-> **Timer setup is required.** You'll need to have the Pivot – Timer Control blueprint configured and the relevant timer entities enabled. The dashboard uses the `pivot.timer_toggle` and `pivot.timer_cancel` actions directly, so a separate timer toggle script isn't needed.
+> **Timer setup is required.** You'll need to have the Pivot – Timer Control blueprint configured and the relevant timer entities enabled. The dashboard uses the `pivot.timer_toggle` and `pivot.timer_cancel` actions directly.
 >
 > If the timer entities aren't enabled, the card will let you know rather than displaying controls that won't work. See the [Timer](https://alistairmerritt.github.io/pivot/timer/) guide for setup instructions.
 
@@ -282,7 +282,7 @@ If you want more control over their appearance, Pivot includes a number of CSS v
 
 ### The Pivot cards don't appear in the card picker
 
-Make sure the Pivot integration has been installed (from the Marketplace, or HACS on older Home Assistant) and Home Assistant has been restarted.
+Make sure the Pivot integration has been installed (from the Marketplace) and Home Assistant has been restarted.
 
 Try reloading the dashboard in your browser. If you're using the companion app, close it completely and reopen it.
 

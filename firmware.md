@@ -146,7 +146,7 @@ That's it – no USB, no copying YAML, no manual steps. Each device takes 2–3 
 
 Once a device is running Pivot firmware and is online, every future update is OTA.
 
-> **Note:** HA's Updates page (Settings → Updates) will notify you of new Pivot **integration** releases through the Marketplace (or HACS), but not firmware changes. Check the [changelog](/pivot/changelog/) to see what's changed.
+> **Note:** HA's Updates page (Settings → Updates) will notify you of new Pivot **integration** releases through the Marketplace, but not firmware changes. Check the [changelog](/pivot/changelog/) to see what's changed.
 
 ---
 
@@ -167,7 +167,7 @@ You can change bank colours from within Home Assistant using the light entities 
 
 ## Locking the controls
 
-From firmware v0.0.32, a **Disable physical controls** switch works as a child lock. You'll find it on the Voice PE's device page in Home Assistant, under **Configuration** (`switch.…_disable_physical_controls`). While it's on:
+A **Disable physical controls** switch works as a child lock. You'll find it on the Voice PE's device page in Home Assistant, under **Configuration** (`switch.…_disable_physical_controls`). While it's on:
 
 - The knob and button do nothing: no changes to your entities, no bank switching, no Control Mode toggle, no volume changes, and no button events for your automations (apart from the stock firmware's hidden easter egg). Pressing still wakes the LED ring, but nothing else happens.
 - A press still stops a ringing timer alarm.
@@ -213,7 +213,7 @@ They are pinned to commit `db8fe1f` from 17 September 2026. This means the build
 
 Neither the component nor the device sounds have changed upstream since that commit, as of 3 December 2026.
 
-Changes to the upstream Voice PE configuration are reviewed and brought into Pivot individually rather than being pulled in automatically. The most recent example is the alarm-timeout fix in Pivot firmware v0.0.34.
+Changes to the upstream Voice PE configuration are reviewed and brought into Pivot individually rather than being pulled in automatically.
 
 ### You can check it yourself
 
@@ -237,15 +237,13 @@ Pivot firmware is based on the official Home Assistant Voice PE ESPHome configur
 
 The per-device config uses `ref: stable`. The `stable` branch always holds the latest firmware release and only moves when a new version is published, so clicking **Install** gives you the newest release and never unreleased work. `refresh: 0s` makes ESPHome check for a new release each time you install – it does **not** auto-flash. Your device only ever updates when you click **Install** in ESPHome Device Builder. Nothing happens silently or automatically.
 
-If you want to stay on a specific version, replace `ref: stable` with its version tag (e.g. `ref: v0.0.28`). Available tags are listed on the [pivot-firmware](https://github.com/alistairmerritt/pivot-firmware/tags) repository on GitHub.
-
-> **Set up before 28 October 2026? Check your `ref`.** Device configs made before then say `ref: main`, which builds whatever was last pushed rather than the latest release. Open the device in ESPHome Device Builder, change `ref: main` to `ref: stable`, and save. Nothing else changes.
+If you want to stay on a specific version, replace `ref: stable` with its version tag (e.g. `ref: v0.0.34`). Available tags are listed on the [pivot-firmware](https://github.com/alistairmerritt/pivot-firmware/tags) repository on GitHub.
 
 ---
 
 ## Flashing
 
-> **Requires ESPHome Device Builder 2026.10.0 or later.** Pivot firmware uses OTA encryption and other configuration that older versions do not have. They fail to compile with a confusing error. Update the ESPHome Device Builder add-on before flashing.
+> **Requires ESPHome Device Builder 2026.10.0 or later.** Pivot firmware won't build on anything earlier.
 
 The easiest way to flash is using the **ESPHome Device Builder application** (formerly called the ESPHome add-on). Install it via **Settings → Applications → Add Application** and search for ESPHome Device Builder.
 
@@ -284,7 +282,7 @@ Before flashing, make a note of these two values somewhere safe. You will need t
 | `device_suffix` | Required when adding your device in the Pivot integration |
 | `api_encryption_key` | Required for wireless updates, and if you ever need to re-add the device to Home Assistant. Lose it and it's a USB reflash |
 
-### Wireless updates and your key {#ota_password}
+### Wireless updates and your key {#wireless-updates}
 
 Once a device is running Pivot firmware, future firmware updates can be installed over the air. USB flashing still works too.
 
@@ -326,4 +324,4 @@ Home Assistant’s Voice Preview Edition firmware continues to evolve, and new u
 
 Because Pivot is a custom firmware branch, upstream Voice Preview Edition changes will not always appear in Pivot immediately, and some updates may require additional work or testing before they are adopted.
 
-From v0.0.31, Pivot firmware includes every official change up to September 2026, apart from the differences listed above. v0.0.34 also has the official fix for alarms stopping early, from December 2026.
+Pivot firmware includes every official change up to September 2026, apart from the differences listed above, plus the official fix for alarms stopping early. The wake word verification in the official beta firmware, for Home Assistant's next-generation voice, isn't in Pivot yet.
