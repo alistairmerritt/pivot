@@ -306,7 +306,7 @@ Pivot firmware is based on the official Home Assistant Voice PE ESPHome configur
 - Active bank sent as `bank + 1` to HA (1-based) to match the integration's number entity range
 - Control Mode added: hold+turn switches bank, turn adjusts the active bank's assigned entity value
 - Double press toggles Control Mode, with the stock double press sound. Triple press sends its event with no sound
-- Single press is also sent to HA as a `single_press` button event when it isn't stopping something (stock firmware keeps it to itself)
+- Single press is also sent to HA as a `single_press` button event when it isn't stopping something (stock firmware keeps it to itself). In Control Mode, a press that cuts Pivot off while it's answering the dial is sent too. Speech counts as an answer if it starts within 8 seconds of the dial being turned or pressed
 - Hold+turn in Normal mode always changes the LED ring colour (hue cycling). Stock firmware changes the Sendspin group volume instead while a group is playing – Pivot leaves that out
 - **Timer Ringing** is exposed to HA so a dashboard can stop an alarm, and **Timer Silent Mode** lets the alarm ring with lights only
 - `pivot_sync_settings` actions, which the integration uses to put settings back after a restart

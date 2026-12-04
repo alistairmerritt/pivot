@@ -129,6 +129,8 @@ Three announcement types are supported:
 - **Triple press** – re-announces the current bank's entity name. Works regardless of the System Announcements switch – only **Mute Announcements** silences it.
 - **Value announcement** – speaks the entity's current value after the knob settles (~600 ms debounce). Each bank has a dedicated **Announce Value** switch (`switch.{device_suffix}_bank_N_announce_value`) – only banks with this switch on will announce.
 
+In Control Mode, a press while Pivot is answering the dial cuts it off and still counts as a press, so you don't have to wait for it to finish. Other speech on the Voice PE, such as a voice assistant reply or an automation's announcement, is only stopped.
+
 Supported domains and what is spoken for value announcements:
 
 | Domain | Announcement |

@@ -72,6 +72,8 @@ With Control Mode on and the timer bank selected:
 
 A press stops a ringing alarm on any bank, in either mode, even with the [controls locked](/pivot/firmware/#locking-the-controls). Hold only cancels on the timer bank – on other banks it's left free for your own automations.
 
+There's no need to wait for Pivot to finish speaking. A press during *"Press to start"* or *"Timer paused"* cuts it off and still starts, pauses or resumes the timer.
+
 ---
 
 ## Voice

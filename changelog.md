@@ -8,7 +8,7 @@ permalink: /changelog/
 
 | Firmware | Integration | ESPHome Device Builder | Home Assistant |
 | --- | --- | --- | --- |
-| v0.0.36 | v0.0.101 | 2026.10.0+ | 2026.12.0+* |
+| v0.0.37 | v0.0.101 | 2026.10.0+ | 2026.12.0+* |
 
 **Always run the latest firmware and integration together.** If you update the integration, check the firmware changelog for any matching firmware release.
 
@@ -922,6 +922,13 @@ permalink: /changelog/
 ---
 
 ## Firmware
+
+<details markdown="1">
+<summary>v0.0.37</summary>
+
+- **Change:** In Control Mode you don't have to wait for Pivot to finish speaking. A press while it's answering the dial – the bank name, a value, *"Press to start"* – stops it and acts on the bank as well, so a timer starts straight away. Anything else the Voice PE is saying or playing (a voice assistant reply, an announcement from an automation, music) is still only stopped or paused by a press.
+
+</details>
 
 <details markdown="1">
 <summary>v0.0.36</summary>
