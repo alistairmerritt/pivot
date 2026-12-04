@@ -132,7 +132,7 @@ Voice and dashboards can run several timers on the Voice PE at once. The ring sh
 | Entity | Purpose |
 | --- | --- |
 | `number.{device_suffix}_timer_duration` | The duration the dial sets, in minutes (`1–60`, default `25`). A timer started by voice or a dashboard updates it too |
-| `select.{device_suffix}_timer_state` | `idle` / `running` / `paused` / `alerting`, for the timer the ring shows |
+| `select.{device_suffix}_timer_state` | `idle` / `running` / `paused` / `alerting`, for the timer the ring shows. Its `total_seconds` attribute is that timer's length |
 | `text.{device_suffix}_timer_end` | When that timer ends (an ISO time) while it runs, `P{seconds}` left while it's paused, empty when idle |
 
 Pivot keeps these up to date from the Voice PE's timers, for the dashboard cards and your own automations. Read them, but don't set the state or end yourself – Pivot writes over them.

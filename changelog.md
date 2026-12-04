@@ -8,7 +8,7 @@ permalink: /changelog/
 
 | Firmware | Integration | ESPHome Device Builder | Home Assistant |
 | --- | --- | --- | --- |
-| v0.0.36 | v0.0.100 | 2026.10.0+ | 2026.12.0+* |
+| v0.0.36 | v0.0.101 | 2026.10.0+ | 2026.12.0+* |
 
 **Always run the latest firmware and integration together.** If you update the integration, check the firmware changelog for any matching firmware release.
 
@@ -18,7 +18,20 @@ permalink: /changelog/
 
 ## Integration
 
-> **Re-import a blueprint when a release says so.** The timer blueprint links on the [Timer page](/timer) follow the latest integration release, so after you update, **Re-import blueprint** in Home Assistant picks up any blueprint fixes listed below. The [Custom Automations page](/automations) blueprints are examples and can be re-imported at any time.
+> The blueprints on the [Custom Automations page](/pivot/automations/) are examples. Re-import one in Home Assistant to pick up a fix listed below.
+
+<details markdown="1">
+<summary>v0.0.101</summary>
+
+- **Fix:** A timer that was paused when Pivot reloaded was never cancelled after 15 minutes. Saving a change in **Configure** reloads Pivot.
+- **Fix:** With Control Mode off, the timer presets on a dashboard card did nothing on the bank the dial was on, so **Start** used the old time.
+- **Fix:** The dashboard card's timer bar measured every timer against the dial's duration, so a 30-second voice timer, or a voice timer running alongside the dial's, showed the wrong amount left. `select.{device_suffix}_timer_state` now has the length of the timer shown in a `total_seconds` attribute, and the card uses it.
+- **Fix:** **Repeat** on the dashboard card could start the timer too soon, and be ignored, when the phone's clock didn't match Home Assistant's.
+- **Fix:** Setting `number.{device_suffix}_timer_duration` in Home Assistant now moves the timer bank's gauge too, so the dial picks up from it.
+- **Fix:** A bank that mirrored a light kept that light's colour after being pointed at something else, and the card has no mirror switch for a bank that isn't a light. It now goes back to the bank's own colour.
+- **Fix:** On a thermostat that steps in half degrees, Pivot said *"Temperature 22 degrees"* when the knob had set 21.5, and the card showed 22°. Both say 21.5 now.
+
+</details>
 
 <details markdown="1">
 <summary>v0.0.100</summary>

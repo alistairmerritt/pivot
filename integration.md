@@ -83,7 +83,7 @@ Pivot keeps these up to date from the Voice PE's own timers – see the [Timer](
 | Entity | Purpose |
 | --- | --- |
 | `number.{device_suffix}_timer_duration` | The duration the dial sets, in minutes (1–60, default 25) |
-| `select.{device_suffix}_timer_state` | `idle`, `running`, `paused`, or `alerting` (alarm ringing), for the timer the ring shows |
+| `select.{device_suffix}_timer_state` | `idle`, `running`, `paused`, or `alerting` (alarm ringing), for the timer the ring shows. Its `total_seconds` attribute is that timer's length |
 | `text.{device_suffix}_timer_end` | When that timer ends while it runs, or `P{seconds}` left while it's paused |
 
 > **Do not rename Pivot entity IDs.** The firmware and integration use your `device_suffix` to build entity IDs at runtime. Renaming any of these entities in Home Assistant will break the connection between the firmware and the integration. If you need to label entities more clearly, change the entity's **Name** – not its **Entity ID**.
@@ -98,9 +98,10 @@ Each bank has an optional **Mirror light colour** switch (`switch.{device_suffix
 - **Mirror on, knob turning (value change)** – the gauge arc shows the light's current colour as it updates the brightness or volume, just as at idle.
 - **Mirror on, bank switching (press + turn)** – the Bank Indicator quadrant shows the bank's configured colour (Blue/Orange/Green/Purple or your custom colour from the picker), not the light colour, so you can tell which bank you are on even when all your lights are the same colour (e.g. white).
 - **Mirror on, light off** – LED ring stays at the last mirrored colour until the light comes back on.
+- **Bank pointed at something else** – the ring goes back to the bank's own colour, and only takes on a light's colour again once that light is on.
 - **Mirror off** – LED ring shows the colour set in the bank's colour picker. If you haven't changed it, this will be the default bank colour (Blue, Orange, Green, or Purple).
 
-This is a persistent per-bank setting, not a temporary effect. It only applies to RGB lights – if the assigned entity is not a compatible RGB light, the bank falls back to its default colour automatically.
+This is a persistent per-bank setting, not a temporary effect. It only applies to RGB lights – if the assigned entity is not a compatible RGB light, the bank shows its own colour.
 
 
 ---
