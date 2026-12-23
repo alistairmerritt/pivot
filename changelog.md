@@ -30,6 +30,7 @@ permalink: /changelog/
 - **Fix:** A number or input_number bank's value announcement says the value the knob set, snapped to the entity's step, instead of the entity's state a moment later – which could still be the old value, and read *"47.0"* as *"forty-seven point zero"*.
 - **Fix:** Another integration's light, fan, cover, thermostat or speaker reporting a brightness, position or volume that isn't a number no longer logs an error on every change; the gauge is left as it is.
 - **Fix:** A bank colour saved in a form Pivot can't read no longer stops that colour entity being added after a restart.
+- **Fix:** Setting the active bank to a fraction (2.5 from an automation or template) made the dial show one bank while the knob and button acted on another. It is now rounded to a whole bank the way the dial rounds it.
 
 </details>
 
