@@ -155,7 +155,7 @@ Updates then appear under **Settings → Updates**. Pivot is checked for updates
 
 1. Go to **Settings → Devices & Services → Add Integration** and search for **Pivot**
 2. Select your VPE from the dropdown
-3. Confirm the firmware and enter the `device_suffix` you used in the firmware YAML
+3. Confirm the firmware and enter the `device_suffix` you used in the firmware YAML. Firmware v0.0.38 and later reports its suffix, and it is filled in for you
 4. Optionally configure announcements – enable **spoken announcements**, then select a text-to-speech service (TTS) and speaker. This allows Pivot to speak feedback such as bank changes and timer presses.
 
 Pivot will now connect to your device and enable control of the entities you assign in Step 6.

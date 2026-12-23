@@ -56,6 +56,8 @@ The integration is split into a small set of modules with defined roles.
 | `mirror.py` | Watches assigned lights and mirrors their colour into the bank colour entity |
 | `device_sync.py` | Pushes settings to the device after Home Assistant starts so they remain correct after a restart |
 | `link_check.py` | Raises a Repairs issue when the entry is linked to a copy of the VPE whose button it can't hear |
+| `compat.py` | Raises a Repairs issue when the linked VPE runs firmware the integration doesn't work with |
+| `identity.py` | Checks the `device_suffix` the firmware reports against the entry's, and against other dials |
 | `timers.py` | The timer: runs the dial, the spoken feedback and the timer entities on the Voice PE's own Home Assistant timers |
 | `services.py` | The `pivot.timer_toggle` and `pivot.timer_cancel` actions used by the dashboard cards |
 | `cards.py` | Serves the dashboard cards that ship with the integration |
@@ -164,7 +166,9 @@ During setup, Pivot performs a read-only lookup in Home Assistant's registry so 
 
 When pushing settings, it also reads the device's current name from its ESPHome configuration entry so the sync continues to work if the device is renamed.
 
-Only the device name is read for this purpose. Pivot does not read the stored ESPHome password or encryption key, and it does not modify device registry data.
+It also reads the firmware version Home Assistant shows for the device, and the state of the device's **Pivot device suffix** sensor (firmware v0.0.38 and later), to check the firmware matches the integration.
+
+Only the device name is read from the ESPHome configuration entry. Pivot does not read the stored ESPHome password or encryption key, and it does not modify device registry data.
 
 ---
 
@@ -203,9 +207,13 @@ Pivot also updates its own entities when needed, for example:
 
 ### Repairs notices
 
-If an integration entry is linked to a device whose button events Pivot cannot hear, Pivot raises a notice in Home Assistant's **Repairs** section (**Settings → Repairs**).
+Pivot raises a notice in Home Assistant's **Repairs** section (**Settings → Repairs**) when:
 
-The notice is removed again once button events can be detected or the integration entry is deleted.
+- an integration entry is linked to a device whose button events Pivot cannot hear;
+- the linked device runs firmware older than the integration needs, or not Pivot firmware;
+- the firmware reports a different `device_suffix` from the entry's, or another Voice PE reports the same one (firmware v0.0.38 and later).
+
+Each notice is removed again once the cause is gone, or when the integration entry is deleted.
 
 ### Settings push to the device
 

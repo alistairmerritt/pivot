@@ -58,6 +58,8 @@ This is the most important field. It must be:
 
 It determines all entity IDs – for example `ha_voice_lounge` produces `number.ha_voice_lounge_active_bank`, `text.ha_voice_lounge_bank_1_entity`, etc.
 
+From v0.0.38 the firmware reports its suffix to Home Assistant in a diagnostic sensor, **Pivot device suffix**. The integration fills it in when you add the device, refuses a different one, and raises an error in **Settings → Repairs** if the two ever differ or two Voice PEs report the same suffix.
+
 ---
 
 ## Multiple devices
@@ -310,6 +312,7 @@ Pivot firmware is based on the official Home Assistant Voice PE ESPHome configur
 - Hold+turn in Normal mode always changes the LED ring colour (hue cycling). Stock firmware changes the Sendspin group volume instead while a group is playing – Pivot leaves that out
 - **Timer Ringing** is exposed to HA so a dashboard can stop an alarm, and **Timer Silent Mode** lets the alarm ring with lights only
 - `pivot_sync_settings` actions, which the integration uses to put settings back after a restart
+- A **Pivot device suffix** diagnostic sensor reporting `device_suffix`, which the integration checks against its own
 - Wireless updates must be encrypted with your `api_encryption_key`
 - Logs at `INFO` rather than `DEBUG`
 - Reports itself to HA as Pivot by Made with Merritt, with the firmware version

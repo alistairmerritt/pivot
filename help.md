@@ -103,9 +103,9 @@ Use **Reconfigure**. You need this when the VPE has been added to Home Assistant
 
 **What is kept:** your device suffix, bank assignments, bank colours, every switch, and the Pivot device itself – including its area, any name you gave it, and automations that target the device.
 
-**What to update afterwards:** anything pointing at the *old* device's button entity directly – the **Button event entity** input of your Pivot Timer automation, and any automation of your own that triggers on that entity. Automations using the `pivot_button_press` event need no change.
+**What to update afterwards:** any automation of your own that triggers on the *old* device's button entity directly. Automations using the `pivot_button_press` event need no change.
 
-The firmware on the device you choose must use the same `device_suffix`, because Reconfigure does not change it – see [The device suffix mismatch](#the-device-suffix-mismatch--entities-have-wrong-ids).
+The firmware on the device you choose must use the same `device_suffix`, because Reconfigure does not change it – see [The device suffix mismatch](#the-device-suffix-mismatch--entities-have-wrong-ids). With firmware v0.0.38 or later, Reconfigure refuses a device built with a different suffix.
 
 ---
 
@@ -172,7 +172,7 @@ In Home Assistant:
 ### Advanced
 
 **How can I trigger voice from a button press in Control Mode?**
-Long press is intentionally left open – it is the one press type Pivot does not consume natively, so you can wire it up however you like.
+Long press is intentionally left open – outside the timer bank (where it cancels the timer), it is the one press type Pivot does not consume natively, so you can wire it up however you like.
 
 A common use is starting a voice conversation on the device without speaking a wake word. To do this, create a Home Assistant automation using the example below, substituting your own device entity IDs.
 
@@ -215,7 +215,7 @@ The trigger uses a plain state change (not filtered by `attribute`/`to`) because
 ---
 
 **Can I use multiple Pivot VPE devices?**
-Yes. Each device uses a unique identifier, allowing multiple VPE devices to run independently.
+Yes. Give each one its own `device_suffix` in its firmware YAML and add each to the Pivot integration as a separate device; they then run independently. Two dials built with the same suffix would drive and show one set of entities – with firmware v0.0.38 or later, Pivot raises a notice in **Settings → Repairs** if that happens.
 
 ---
 
@@ -342,9 +342,23 @@ The `device_suffix` in your firmware YAML must match exactly what you entered in
 
 To check: go to **Settings → Devices & Services → Pivot → your device** and look at the entity IDs. They should all start with your `device_suffix`. If they don't match what the firmware expects, the easiest fix is to remove and re-add the Pivot integration using the correct suffix.
 
+With firmware v0.0.38 or later you don't need to check by hand: the firmware reports its suffix (the **Pivot device suffix** sensor on the Voice PE's device page), and Pivot raises an error in **Settings → Repairs** while it differs from the entry's, or while two Voice PEs report the same one. When you add the device, Pivot fills in the firmware's suffix for you.
+
 ---
 
 ### Integration & entities
+
+### Pivot says the firmware is too old or not Pivot firmware
+
+**Settings → Repairs** shows *"… needs newer Pivot firmware"* while the Voice PE linked to a Pivot entry reports firmware the integration can't work with properly:
+
+- **Pivot firmware older than the integration needs** – the notice names the version it found and the minimum. Open **ESPHome Device Builder**, select the device and choose **Install**. Its device YAML should say `ref: stable` under `packages:`.
+- **Stock Voice PE firmware** (*"Nabu Casa Home Assistant Voice PE firmware …"*) – Pivot firmware isn't installed on this Voice PE yet. Follow [Getting Started](/pivot/getting-started/#step-3-flash-the-pivot-firmware).
+- **Firmware that does not report a Pivot version** – Pivot firmware before v0.0.30, or other ESPHome firmware. Install the current Pivot firmware.
+
+The notice clears itself when the device reconnects reporting a supported version. If an install is interrupted, the Voice PE keeps running the firmware it had, so the notice stays until an install completes.
+
+---
 
 ### The integration says "Invalid handler specified" when I try to add it
 
@@ -365,7 +379,7 @@ Then restart Home Assistant again.
 
 Start here before anything else:
 
-1. Go to **Settings → Devices & Services → ESPHome → your VPE → ⚙️ Configure** and confirm **Allow the device to perform Home Assistant actions** is ticked. Without this, the firmware cannot call scripts or send events to Home Assistant.
+1. Go to **Settings → Devices & Services → ESPHome → your VPE → ⚙️ Configure** and confirm **Allow the device to perform Home Assistant actions** is ticked. Without this, the firmware cannot report knob turns, bank switches or Control Mode changes to Pivot's entities, so nothing reaches the entities you assigned.
 2. Go to **Settings → Devices & Services → Pivot → your device → Configure** and confirm at least one bank has an entity assigned.
 3. Make sure you are in **Control Mode** – double press the button to toggle it on. The LED ring should change to show the active bank colour.
 
@@ -436,7 +450,7 @@ Pivot's spoken feedback needs a **TTS entity** and **Media player** set in **Con
 
 ### The `device_suffix` field is greyed out or pre-filled with the wrong value
 
-The config flow pre-fills `device_suffix` based on the ESPHome device name. If the pre-filled value does not match your firmware's actual suffix, clear the field and type the suffix manually – it must match the `device_suffix` substitution in your ESPHome YAML exactly.
+With firmware v0.0.38 or later, the config flow fills in the suffix the firmware reports, and refuses a different one. With older firmware it guesses from the ESPHome device name: if that doesn't match your firmware's actual suffix, clear the field and type the suffix manually – it must match the `device_suffix` substitution in your ESPHome YAML exactly.
 
 ---
 
