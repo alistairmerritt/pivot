@@ -8,7 +8,7 @@ permalink: /changelog/
 
 | Firmware | Integration | ESPHome Device Builder | Home Assistant |
 | --- | --- | --- | --- |
-| v0.0.37 | v0.0.101 | 2026.10.0+ | 2026.12.0+* |
+| v0.0.38 | v0.0.102 | 2026.10.0+ | 2026.12.0+* |
 
 **Always run the latest firmware and integration together.** If you update the integration, check the firmware changelog for any matching firmware release.
 
@@ -19,6 +19,19 @@ permalink: /changelog/
 ## Integration
 
 > The blueprints on the [Custom Automations page](/pivot/automations/) are examples. Re-import one in Home Assistant to pick up a fix listed below.
+
+<details markdown="1">
+<summary>v0.0.102</summary>
+
+- **New:** **A notice when a dial's firmware is too old, or isn't Pivot firmware.** **Settings → Repairs** says so while the linked Voice PE reports Pivot firmware older than v0.0.36, the stock Voice PE firmware, or no Pivot version at all, and clears itself once the device reports a supported version. **Download diagnostics** includes the result.
+- **New:** **The device suffix is checked** (firmware v0.0.38 and later, which reports it). Adding a device fills in the firmware's suffix instead of guessing from the ESPHome name, and refuses another one; **Reconfigure** refuses a device built with a different suffix; and **Settings → Repairs** shows an error while the firmware's suffix differs from the entry's, or while two Voice PEs report the same one. Both used to fail silently: the button worked but the knob did nothing, or two dials moved each other's banks.
+- **Fix:** Renaming the Voice PE's button entity, or anything else that only changed its attributes, counted as a press: in Control Mode it toggled whatever the active bank controls.
+- **Fix:** A bank colour that isn't `#RRGGBB` (`red`, `#GGGGGG`) is refused instead of being sent to the dial, which showed it as black.
+- **Fix:** A number or input_number bank's value announcement says the value the knob set, snapped to the entity's step, instead of the entity's state a moment later – which could still be the old value, and read *"47.0"* as *"forty-seven point zero"*.
+- **Fix:** Another integration's light, fan, cover, thermostat or speaker reporting a brightness, position or volume that isn't a number no longer logs an error on every change; the gauge is left as it is.
+- **Fix:** A bank colour saved in a form Pivot can't read no longer stops that colour entity being added after a restart.
+
+</details>
 
 <details markdown="1">
 <summary>v0.0.101</summary>
@@ -922,6 +935,14 @@ permalink: /changelog/
 ---
 
 ## Firmware
+
+<details markdown="1">
+<summary>v0.0.38</summary>
+
+- **Fix:** **Saving in Configure could freeze the knob.** Saving reloads Pivot, and its entities are unavailable for a moment. The dial took that as a bank value of "not a number", kept it, and saved it: the knob could not move that bank, and the ring stayed dark on it, until Home Assistant sent a value again – or for good if Pivot was removed. The dial now ignores "no value" for bank values and the active bank, and a bank already stuck this way starts again from 0 at the next turn.
+- **New:** A **Pivot device suffix** diagnostic sensor reports the `device_suffix` the firmware was built with. Integration v0.0.102 uses it to fill in the suffix when you add the device, and to warn when it doesn't match or two dials share one.
+
+</details>
 
 <details markdown="1">
 <summary>v0.0.37</summary>
