@@ -191,8 +191,14 @@ trigger:
       # add one line per device
 
 condition:
+  # A real press changes the state (the time of the press). The same state
+  # with new attributes is the entity being renamed, not a press.
   - condition: template
-    value_template: "{{ trigger.to_state.attributes.event_type == 'long_press' }}"
+    value_template: >-
+      {{ trigger.from_state is not none
+         and trigger.from_state.state not in ('unavailable', 'unknown')
+         and trigger.from_state.state != trigger.to_state.state
+         and trigger.to_state.attributes.event_type == 'long_press' }}
 
 variables:
   satellite_map:
@@ -208,7 +214,7 @@ action:
       start_message: " "
 ```
 
-The trigger uses a plain state change (not filtered by `attribute`/`to`) because ESPHome event entities update their timestamp on every press – if you filter by `to: long_press`, the trigger only fires the first time and ignores all subsequent long presses.
+The trigger uses a plain state change (not filtered by `attribute`/`to`) because ESPHome event entities update their timestamp on every press – if you filter by `to: long_press`, the trigger only fires the first time and ignores all subsequent long presses. A plain state trigger also fires when the entity is renamed or the Voice PE reconnects, so the condition only lets a new press through.
 
 > **Tip:** If you use the timer, a long press on the timer bank already cancels a running or paused timer, and this automation would run as well. To avoid that, add a condition so it only runs when the timer bank isn't the active bank.
 
