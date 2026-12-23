@@ -940,7 +940,7 @@ permalink: /changelog/
 <details markdown="1">
 <summary>v0.0.38</summary>
 
-- **Fix:** **Saving in Configure could freeze the knob.** Saving reloads Pivot, and its entities are unavailable for a moment. The dial took that as a bank value of "not a number", kept it, and saved it: the knob could not move that bank, and the ring stayed dark on it, until Home Assistant sent a value again – or for good if Pivot was removed. The dial now ignores "no value" for bank values and the active bank, and a bank already stuck this way starts again from 0 at the next turn.
+- **Fix:** **The knob could stop working on a bank while Pivot wasn't loaded.** When Pivot reloads (every save in **Configure**), is removed, or fails to load, its entities have no value, and the dial stored that as a bank value of "not a number" (and saved it). The knob couldn't move that bank and its ring stayed dark until Home Assistant sent a value again: a moment after a reload, but for as long as Pivot stayed unloaded otherwise. The dial now ignores "no value" for bank values and the active bank, and a bank already stuck this way starts again from 0 at the next turn.
 - **New:** A **Pivot device suffix** diagnostic sensor reports the `device_suffix` the firmware was built with. Integration v0.0.102 uses it to fill in the suffix when you add the device, and to warn when it doesn't match or two dials share one.
 
 </details>
